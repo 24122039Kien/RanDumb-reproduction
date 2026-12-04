@@ -24,6 +24,26 @@ https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-repro
 
 Mọi run đều có thẻ `lab:empirics`. Chế độ chạy thử (`SMOKE = True`) **không** tạo run W&B nào.
 
+## 2b. Chia phiên Kaggle cho 3 người
+
+Mỗi người chạy trên tài khoản Kaggle của mình, các phiên chạy song song được. Mọi tài khoản dùng chung một W&B project (Secret `WANDB_API_KEY` phải có quyền ghi project của nhóm, như lần chia notebook 03). Chỉ sửa đúng một dòng ở ô 1 theo bảng, giữ nguyên mọi dòng khác.
+
+| Phiên | Người | Notebook | Sửa ở ô 1 | Số run | Ghi chú |
+|---|---|---|---|---|---|
+| 1 | Đăng | 07 λ × D | `DATASETS = ["cifar10"]` | 14 | Có 4 dòng tự kiểm với E8-B |
+| 2 | Kiên | 07 λ × D | `DATASETS = ["cifar100"]` | 14 | Có 4 dòng tự kiểm với E8-B |
+| 3 | Huy | 06 biến đổi ảnh | `SEEDS = [0]` (mặc định) | 1 | Có dòng tự kiểm với E1 seed 0 |
+| 4 | Kiên | 05 drift | `SEEDS = [0]` | 10 | Chạy sau phiên 2, hoặc song song nếu tài khoản còn phiên GPU |
+| 5 | Huy | 06 biến đổi ảnh | `SEEDS = [1, 2]` | 2 | Sau khi phiên 3 khớp E1 |
+| 6 | Đăng | 05 drift | `SEEDS = [1, 2]` | 20 | Sau phiên 1 |
+
+- Thứ tự ưu tiên khi thiếu giờ GPU: phiên 1, 2, 3 (đủ bằng chứng cho hai hạn chế và chi phí D²/D³) → 4 → 5, 6 (thêm seed để có độ lệch chuẩn).
+- **07 không được chia theo D**: λ tương đối cần α hiệu chỉnh tại D = 5.000 trong cùng phiên (notebook tự báo lỗi nếu thiếu).
+- Thời gian mỗi phiên **chưa đo**. Ước lượng thô: phiên 07 cỡ 20–30 phút, phiên 06 một seed cỡ 15 phút, phiên 05 một seed cỡ 10–15 phút. Phiên đầu tiên chạy xong thì báo giờ thật để chỉnh lại kế hoạch.
+- Mỗi phiên chạy thử `SMOKE = True` trước (vài phút), thấy chạy hết mới đặt `SMOKE = False`.
+
+**Hình và bảng chỉ vẽ từ CSV.** Ô vẽ của mỗi notebook đọc lại `*_runs.csv` vừa ghi, không dùng số gõ tay. Số đối chiếu E1/E8-B cũng đọc từ `Docs/e1-e8-B/*.csv`. Hình trong mỗi phiên chỉ có phần dữ liệu của phiên đó; hình gộp cho poster được vẽ lại từ các file `*_runs.csv` của mọi phiên (gửi file, hoặc **Add Input** output của phiên khác vào một notebook rồi chạy lại ô vẽ: ô vẽ tự đọc mọi CSV cùng tên trong `/kaggle/input`).
+
 ## 3. Bốn cách lấy ID, từ dễ nhất
 
 ### Cách A: chỉ cần báo "xong notebook nào" (dễ nhất)
