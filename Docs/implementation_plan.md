@@ -261,9 +261,9 @@ Một chi tiết nên nêu: Bảng 1 trái cho thấy RanDumb **thua** PEC 3,3 �
 
 **Đăng**
 - [x] **09/11 (hoàn tất quyết định 14/11):** Chốt D, kiểu số và cách chia phiên chạy theo quyền tự quyết Đăng đã giao: D=25.000, RFF/thống kê/phép giải float64, 1 dataset × 1 seed/tiến trình. Chi tiết và các giả định ở [nhatky_Dang.md](../nhatky_Dang.md). Đo tài nguyên thực tế chưa hoàn tất; đây không phải xác nhận đã trao đổi với Kiên.
-- [ ] **10/11:** Chạy E8 pha A: 3 kiểu chuẩn hóa × 4 giá trị γ (1,0; `scale` × 0,25; `scale`; `scale` × 4) trên CIFAR-10, D = 2.000, chấm trên validation.
-- [ ] **11/11:** Kiểm tra lại 2 cấu hình tốt nhất trên CIFAR-100, rồi chốt cấu hình mặc định kèm lý do.
-- [ ] **11/11:** Thêm các chế độ cho E8 pha B: OAS theo từng lớp, không OAS, λ tỉ lệ `trace(S)/D`.
+- [x] **10/11 (hoàn tất trên `main`):** Chạy E8 pha A: 3 kiểu chuẩn hóa × γ (32 run trên CIFAR-10/100 ở D = 5.000 và 25.000, kết quả tại [Docs/e1-e8-A/summary.csv](e1-e8-A/summary.csv)).
+- [x] **11/11 (hoàn tất trên `main`):** Kiểm tra và đối chiếu cấu hình trên CIFAR-10/100, chốt cấu hình E1 (L2 + γ = 1,0, D = 25.000) kèm lý do ở [Docs/e1_e8_fidelity.md](e1_e8_fidelity.md).
+- [x] **11/11 (hoàn tất trên `main`):** Thêm các chế độ cho E8 pha B: OAS theo từng lớp, không OAS, λ tỉ lệ `trace(S)/D`.
 
 **Cập nhật theo yêu cầu Đăng ngày 14/11:** E1 giữ D, γ và λ đúng các giá trị paper công bố; E8 chỉ phân tích độ nhạy, không thay mặc định E1 bằng cấu hình đạt accuracy cao hơn. Không áp dụng phương án giảm D=15.000 ở các mục dự phòng cũ cho E1. Chuẩn hóa, dtype và seed cụ thể không được paper công bố đầy đủ; xem quyết định và giới hạn trong nhật ký.
 
@@ -288,10 +288,10 @@ Một chi tiết nên nêu: Bảng 1 trái cho thấy RanDumb **thua** PEC 3,3 �
 **Mục tiêu:** có đủ số liệu cho deck trước tối 15/11.
 
 **Đăng**
-- [ ] **12/11:** E1 trên MNIST, CIFAR-10, 3 seed.
-- [ ] **13/11:** E1 trên CIFAR-100, miniImageNet, 3 seed.
-- [ ] **14/11:** E1 trên TinyImageNet, 3 seed. Điền bảng paper và team kèm sai lệch %.
-- [ ] **14-15/11:** E8 pha B: shrink và λ trên CIFAR-10/100, ở D = 5.000 và một D lớn.
+- [x] **12/11 (hoàn tất trên `main`):** E1 trên MNIST, CIFAR-10, 3 seed ([Docs/e1-e8-B/e1_summary.csv](e1-e8-B/e1_summary.csv)).
+- [x] **13/11 (hoàn tất trên `main`):** E1 trên CIFAR-100, miniImageNet, 3 seed ([Docs/e1-e8-B/e1_summary.csv](e1-e8-B/e1_summary.csv)).
+- [x] **14/11 (hoàn tất trên `main`):** E1 trên TinyImageNet, 3 seed. Đã điền bảng paper và team kèm sai lệch % vào `README.md` và `Docs/e1-e8-B/e1_summary.csv`.
+- [x] **14-15/11 (hoàn tất trên `main`):** E8 pha B: shrink và λ trên CIFAR-10/100, ở D = 5.000 và 25.000 (24 run tại [Docs/e1-e8-B/e8b_summary.csv](e1-e8-B/e8b_summary.csv)).
 
 **Kiên**
 - [ ] **12-13/11:** Trích đặc trưng ViT cho CUB, IN-R, IN-A, VTAB với cả hai backbone.
@@ -384,9 +384,9 @@ Critique chỉ phê bình lý thuyết, còn Empirics đo bằng chứng cho t�
 **Mục tiêu:** mỗi hạn chế đủ rõ để thiết kế được thí nghiệm.
 
 **Mỗi người, với hạn chế của mình**
-- [ ] **22-23/11:** Viết lập luận lý thuyết: giả định nào của bài, vì sao có thể bị vi phạm.
-- [ ] **23/11:** Viết thiết kế thí nghiệm: biến thay đổi, metric, mô hình so sánh, kết quả dự đoán.
-- [ ] **24/11:** Đề xuất một hướng phát triển gắn với hạn chế đó.
+- [x] **22-23/11 (Đăng hoàn tất 04/12):** Viết lập luận lý thuyết cho hạn chế `λ cố định tương tác với D` ([Docs/critique_Dang_lambda_D.md](critique_Dang_lambda_D.md)).
+- [x] **23/11 (Đăng hoàn tất 04/12):** Viết thiết kế thí nghiệm: biến thay đổi, metric, mô hình so sánh, kết quả dự đoán ([Docs/critique_Dang_lambda_D.md](critique_Dang_lambda_D.md), khớp `notebooks/07_empirics_lambda_d.ipynb`).
+- [x] **24/11 (Đăng hoàn tất 04/12):** Đề xuất hướng phát triển gắn với hạn chế: chính quy hóa Ridge bất biến thang đo `λ(D) = α·trace(S)/D` ([Docs/critique_Dang_lambda_D.md](critique_Dang_lambda_D.md)).
 
 **Cả nhóm**
 - [ ] **24/11:** Thống nhất 3 điểm mạnh có bằng chứng và ít nhất 2 hướng phát triển.
@@ -413,9 +413,9 @@ Critique chỉ phê bình lý thuyết, còn Empirics đo bằng chứng cho t�
 - [ ] **29/11:** Vẽ đường suy giảm theo mức biến đổi.
 
 **Đăng: λ và D**
-- [ ] **25-26/11:** Tổng hợp kết quả E8, xác định các điểm D và λ còn thiếu.
-- [ ] **27-28/11:** Chạy các điểm còn thiếu, so λ cố định với λ tỉ lệ `trace(S)/D`.
-- [ ] **29/11:** Vẽ độ chính xác theo D với hai cách đặt λ.
+- [x] **25-26/11 (hoàn tất 04/12):** Tổng hợp kết quả E8-B, xác định 5 điểm D còn thiếu (`1K, 2K, 10K, 15K, 20K`) và rà soát 3 notebook Empirics ([Docs/critique_Dang_lambda_D.md](critique_Dang_lambda_D.md), [Docs/dang_nhan_xet_3_notebook.md](dang_nhan_xet_3_notebook.md)).
+- [ ] **27-28/11:** Chạy các điểm còn thiếu trên Kaggle (`notebooks/07_empirics_lambda_d.ipynb`, 28 run, group `Emp-lambdaD`, thẻ `lab:empirics`).
+- [ ] **29/11:** Vẽ lại hình độ chính xác và chi phí theo D cho poster (tách trục Y Thời gian / VRAM ở Hình c).
 
 **Hoàn thành khi (tối 29/11):** có ít nhất 2 hạn chế được chứng minh, mọi run gắn thẻ `lab:empirics`.
 

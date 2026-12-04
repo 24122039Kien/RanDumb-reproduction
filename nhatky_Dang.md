@@ -2,7 +2,7 @@
 
 > Tài liệu này ghi lại những gì đã làm, quyết định thiết kế và điều cần lưu ý.
 > Cập nhật theo từng sprint.
-> Cập nhật mới nhất: **14/11/2026**, xem mục **Sprint 3** cuối file.
+> Cập nhật mới nhất: **19/11/2026**, xem mục **Chẩn đoán lỗi bộ nhớ Kaggle** cuối file.
 > Những quyết định trong mục mới nhất thay thế các lựa chọn tạm ở nhật ký cũ.
 
 ---
@@ -276,3 +276,100 @@ Kiểm tra dữ liệu giả trên covariance `diag(1,2,4)`, n=100: OAS hiện t
 ### Việc cần Đăng cung cấp để chạy tiếp
 
 Đã gửi câu hỏi xin **link notebook Kaggle có quyền chỉnh sửa, GPU T4 và Secret WANDB_API_KEY**, hoặc thông tin môi trường khác đủ tài nguyên. Chưa có câu trả lời ở thời điểm cập nhật này. Source/kiểm thử/notebook đã sẵn sàng cho bước chạy; trạng thái thực nghiệm vẫn là **E1 0/15, E8-B 0/24**.
+
+---
+
+## Chẩn đoán lỗi bộ nhớ Kaggle — 19/11/2026, chờ Đăng chọn phương án
+
+### Yêu cầu và đồng bộ
+
+- Đăng yêu cầu pull bản mới nhất, đọc tất cả tài liệu Markdown, phân tích ảnh lỗi notebook `03_dang_sprint3` và đề xuất các cách xử lý để Đăng chọn trước khi sửa.
+- Đã `git pull --ff-only origin main`: cập nhật `main` từ `6d8b41a` lên **`09b5f06`**, bổ sung `Docs/slide_draft_methodology_experiments.md`. Đã đọc đủ 16 file Markdown tài liệu dự án, gồm `Docs/nhiemvu_Dang.md` đang untracked; giữ nguyên file này. README tự sinh của pytest cache không phải tài liệu dự án.
+- Cấu hình đã chốt tiếp tục là **D=25.000, gamma=1.0, L2, lambda theo dataset, RFF/thống kê/phép giải float64**. Không tự áp dụng các đề xuất cũ đổi gamma/giảm D.
+- Phát hiện tài liệu chưa đồng bộ: bản nháp slide phương pháp mới vẫn ghi z-score, metric average incremental accuracy và bảng E2 khác `Docs/report4.md`; cần đối chiếu code/run gốc trước khi dùng cho bài nộp. Chưa sửa các slide trong phiên chẩn đoán này.
+
+### Lỗi có bằng chứng trong ảnh
+
+- Lỗi xảy ra ở phép đo **ảnh giả** `measure_sprint3_memory.py --dim 25000 --shrink oas`, trước suite thực nghiệm chính của notebook. Không dùng ảnh này để kết luận số run E1/E8 đã hoàn tất ở những phiên khác.
+- Trace đi qua `pipeline.py:215` tới `classifier.py:88`, tại `torch.cholesky_solve(rhs, L)`. Bước phân rã Cholesky ngay trước đó đã trả về.
+- GPU báo tổng **14,56 GiB**, còn **3,96 GiB**, nhưng phép giải yêu cầu thêm **4,66 GiB**. PyTorch đang allocated **9,90 GiB**, reserved chưa dùng **577,22 MiB**; tổng bộ nhớ tiến trình gồm phần ngoài PyTorch là **10,60 GiB**.
+- Một ma trận 25.000 x 25.000 float64 chiếm **5.000.000.000 byte = 4,6566 GiB**. Covariance và nhân tử Cholesky cùng còn sống khi gọi solve; kích thước cấp phát thất bại phù hợp với thêm một ma trận D x D. Đây là suy luận từ code/ảnh, chưa có memory trace nội bộ của phiên Kaggle để xác định chính xác buffer nào.
+- `CalledProcessError` chỉ là lỗi ở notebook do subprocess đo bộ nhớ kết thúc thất bại; nguyên nhân gốc là CUDA OOM. Không xử lý bằng bỏ `check=True` hoặc bỏ qua cell đo bộ nhớ.
+- Riêng dọn cache/đổi allocator không đủ cơ sở đảm bảo hết lỗi: 3,96 GiB cộng toàn bộ 577,22 MiB vẫn nhỏ hơn 4,66 GiB. Giảm batch không làm nhỏ ma trận D x D; hai T4 không tự gộp VRAM với pipeline một thiết bị hiện tại.
+
+### Phép đo chẩn đoán trên máy Đăng (không sửa source)
+
+Đã chạy đoạn Python độc lập trên **RTX 3050 6 GB**, torch **2.11.0+cu128**, float64, seed 0, D=4.096, C=10. Tạo ma trận xác định dương `A = B @ B.T + I` với B kích thước 4.096 x 64, tính `L = cholesky(A)` và cùng một vế phải ngẫu nhiên. Đo peak allocated tăng thêm ở mỗi cách giải, với A/L/vế phải đã tồn tại; đồng bộ CUDA, dọn cache và reset peak trước từng phép đo.
+
+| Cách giải | Peak allocated tăng thêm |
+|---|---:|
+| `torch.cholesky_solve(rhs, L)` | **128,312988 MiB** |
+| `solve_triangular(L, rhs, upper=False)`, rồi `solve_triangular(L.T, z, upper=True)` | **0,625 MiB** |
+
+Sai khác tuyệt đối lớn nhất giữa hai kết quả: **0,0** trong phép thử này; `torch.testing.assert_close` với rtol=atol=1e-10 qua. Không suy ra kết quả luôn trùng từng bit trên mọi dữ liệu/phần cứng. Đây chỉ là đo riêng solver trên dữ liệu giả ở D nhỏ, **không phải** peak toàn pipeline D=25.000, kết quả Kaggle, accuracy E1/E8 hay W&B run. Không chạy lại toàn bộ bộ test vì chưa sửa code.
+
+Căn cứ API: [PyTorch 2.11 cholesky_solve](https://docs.pytorch.org/docs/2.11/generated/torch.cholesky_solve.html) giải hệ có A=LL^T; [solve_triangular](https://docs.pytorch.org/docs/2.11/generated/torch.linalg.solve_triangular.html) giải hệ tam giác. Hai bước Lz=rhs và L^T W=z tương đương về đại số với hệ hiện tại.
+
+### Các phương án đang đề xuất, chưa được chọn
+
+1. **Ưu tiên: thay solve bằng hai lần giải tam giác.** Giữ D, gamma, L2, lambda và float64. Phép đo nhỏ cho thấy giảm bộ nhớ tạm rõ rệt. Sau khi Đăng chọn mới sửa code, kiểm thử sai số/dự đoán và chuẩn bị đo lại D=25.000 trên Kaggle; chưa cam kết toàn bộ 39 run sẽ vừa VRAM.
+2. **Chuyển RFF/thống kê/phép giải sang float32, giữ D=25.000.** Mỗi ma trận giảm từ 4,66 xuống 2,33 GiB. Paper không công bố dtype, nhưng đây là thay đổi lựa chọn float64 của nhóm; cần so sai số số học và độ chính xác trước khi dùng cho kết quả chính.
+3. **Chuyển riêng bước giải hệ sang CPU.** Giữ thông số và float64, dùng GPU cho RFF/thống kê. Cần bổ sung cơ chế chuyển dữ liệu, kiểm tra RAM khả dụng và đo tốc độ; có thể chậm và vẫn thiếu RAM nếu triển khai giữ nhiều bản sao. Không đồng nghĩa chạy toàn bộ pipeline trên CPU.
+4. **Giảm D, ví dụ 15.000.** Mỗi ma trận float64 còn khoảng 1,68 GiB, nhưng khác D=25.000 của paper và yêu cầu trước đó của Đăng; chỉ thực hiện nếu được chốt rõ và ghi sai lệch, không tự chọn làm phương án dự phòng.
+
+Nếu có máy GPU nhiều VRAM hơn, có thể giữ nguyên cấu hình trên máy đó sau khi đo tài nguyên; chưa xác nhận tài khoản hiện tại có máy như vậy.
+
+**Điểm dừng:** đã pull, đọc tài liệu, chẩn đoán và đo thử solver độc lập. Chỉ cập nhật nhật ký này; chưa sửa thuật toán/notebook/thông số, chưa tạo nhánh fix, commit hay push, chưa ghi nhận run thực nghiệm mới. Chờ Đăng chọn phương án. Nếu sửa source sau đó, phải lưu riêng kết quả cũ và dùng thư mục output phù hợp vì cơ chế resume kiểm tra SHA256 source.
+
+## Đối chiếu tiến độ Sprint 3 với W&B
+
+Đã truy vấn toàn bộ danh sách run của project qua API công khai (hasNextPage=false). Notebook hiện tại và hàm make_jobs có 71 cấu hình ở chế độ all, gồm 15 E1, 32 E8-A và 24 E8-B. Mốc 39 trong ghi chú cũ chỉ tính E1 và E8-B.
+
+| Dataset E1 | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| MNIST | skvz4pyj · 98,37% | m19hfqwt · 98,51% | b7wzkjb2 · 98,38% |
+| CIFAR-10 | qh86sc2s · 52,18% | 0f8vvtd6 · 52,52% | yduvyuih · 52,38% |
+| CIFAR-100 | lqmo0ety · 25,94% | sx6rnam1 · 25,95% | bkyachgo · crashed, thiếu final_accuracy |
+
+Tám run có trạng thái finished và final_accuracy. TinyImageNet và miniImageNet còn thiếu cả ba seed mỗi dataset. Chưa thấy run E8-A hoặc E8-B trên project. Tổng còn 63 cấu hình thiếu kết quả hoàn tất. Trạng thái crashed chưa xác định được nguyên nhân. Khi tiếp tục cùng phiên bản source và cấu hình, khôi phục các JSON đã hoàn tất trong sprint3-results để runner có thể bỏ qua các lượt đã chạy.
+
+[Run Đăng gửi](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/0f8vvtd6) · [Run CIFAR-100 bị dừng](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/bkyachgo)
+
+
+### Cập nhật E1 theo log Kaggle và W&B
+
+Đã đối chiếu log Đăng gửi với toàn bộ danh sách run công khai. Đếm mỗi cặp dataset/seed một lần khi trạng thái là finished và có final_accuracy. Tại lúc kiểm tra có 14/15 cấu hình hoàn tất. MNIST, CIFAR-10, CIFAR-100 và TinyImageNet đủ ba seed. miniImageNet seed 0 và 1 đều đạt 15,87%. Log dừng ở đầu seed 1 nhưng W&B đã ghi nhận seed 1 hoàn tất và [miniImageNet seed 2](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/9urk6jxw) đang running, chưa có final_accuracy.
+
+
+---
+
+## Cập nhật giai đoạn Critique & Empirics — 04/12/2026
+
+**Nhánh làm việc:** `dang/nhan-xet-3-notebook` (tạo từ `main` tại commit `ab27dfe`).
+
+### 1. Đồng bộ kết quả E1 và E8 đã hoàn tất trên `main`
+
+Toàn bộ thực nghiệm lõi phần của Đăng đã chạy xong trên Kaggle và có đủ link W&B trên `main`:
+- **E1 (15 run, 5 dataset × 3 seed, L2 + γ = 1.0, D = 25.000):** [`Docs/e1-e8-B/e1_summary.csv`](Docs/e1-e8-B/e1_summary.csv)
+  - MNIST: **98.42 ± 0.08%** (bài 98.3, lệch +0.12 điểm)
+  - CIFAR-10: **52.36 ± 0.17%** (bài 55.6, lệch −3.24 điểm)
+  - CIFAR-100: **26.05 ± 0.18%** (bài 28.6, lệch −2.55 điểm)
+  - TinyImageNet: **10.55 ± 0.11%** (bài 11.6, lệch −1.05 điểm)
+  - miniImageNet: **15.84 ± 0.06%** (bài 17.7, lệch −1.86 điểm)
+- **E8 pha A (32 run, chuẩn hóa × γ):** [`Docs/e1-e8-A/summary.csv`](Docs/e1-e8-A/summary.csv) — xác nhận z-score + γ = 1.0 cho kết quả ngẫu nhiên (10.09% / 1.12%), còn z-score + `scale` đạt 55.56% / 28.62% khớp bài báo.
+- **E8 pha B (24 run, shrink × λ):** [`Docs/e1-e8-B/e8b_summary.csv`](Docs/e1-e8-B/e8b_summary.csv) — xác nhận ở D = 25.000, λ tương đối (`≈ 2.00e-6`) tăng **+2.18 điểm** trên CIFAR-10 (`52.18%` → `54.36%`, `t2wnwvb4` / `mkmovd2g`) và **+1.32 điểm** trên CIFAR-100 (`25.94%` → `27.26%`, `wxp5zmpn` / `o4ra6gkm`); trong khi 3 chế độ shrink gần như trùng nhau do OAS ρ ≈ 0.0004 quá nhỏ.
+
+### 2. Đã hoàn thành trong phiên 04/12/2026
+
+1. **Nhận xét chi tiết 3 notebook Empirics (`05`, `06`, `07`):**
+   - Xuất báo cáo tại [`Docs/dang_nhan_xet_3_notebook.md`](Docs/dang_nhan_xet_3_notebook.md) và đã push lên GitHub nhánh `dang/nhan-xet-3-notebook` (commit `e15d02e`).
+   - Nêu rõ các điểm cần lưu ý trước khi chạy Kaggle & đưa lên Poster: thêm `gc.collect(); torch.cuda.empty_cache()` giữa các seed ở `06`, tách đơn vị Thời gian (s) và VRAM (GB) ở Hình (c) của `07`, lưu ý edge case `clamp(min=1.0)` của `SufficientStats.finalize` khi dùng trọng số thực ở `05`, và đổi bố cục hình cho phù hợp khổ Poster A2 dọc.
+2. **Hoàn thiện Sprint 5 (Critique) & Sprint 6 bước 1 (Tổng hợp E8 + xác định điểm còn thiếu):**
+   - Viết đầy đủ tại [`Docs/critique_Dang_lambda_D.md`](Docs/critique_Dang_lambda_D.md): chứng minh lý thuyết $\bar{v}(D) = \operatorname{tr}(S)/D \propto 1/D \implies \lambda/\bar{v}(D) \propto D$, bảng tổng hợp E8-B kèm W&B ID, thiết kế thí nghiệm 7 mức $D \in \{1\text{K}, 2\text{K}, 5\text{K}, 10\text{K}, 15\text{K}, 20\text{K}, 25\text{K}\}$, đề xuất hướng phát triển *Dimension-Scaled Ridge* $\lambda(D) = \alpha \cdot \operatorname{tr}(S)/D$, và khung trình bày ô của Đăng trên Poster A2.
+3. **Đồng bộ trạng thái công việc trong [`Docs/implementation_plan.md`](Docs/implementation_plan.md):** đánh dấu `[x]` các mục của Đăng đã có bằng chứng thực tế; giữ `[ ]` các mục chờ chạy Kaggle và ghép Poster.
+
+### 3. Việc còn lại của Đăng (cần chạy Kaggle & phối hợp nhóm)
+
+- [ ] Chạy `notebooks/07_empirics_lambda_d.ipynb` trên Kaggle T4 (`SMOKE = False`, 28 run, group `Emp-lambdaD`, thẻ `lab:empirics`) để lấy đủ đường cong 7 điểm $D$ và gửi `run_ids.csv` / `lambda_d_runs.csv`.
+- [ ] Vẽ lại hình cho Poster A2 từ `lambda_d_runs.csv` (bắt buộc tách trục Y cho Thời gian [s] và VRAM [GB] nếu đưa biểu đồ chi phí).
+- [ ] Cập nhật phần Empirics vào `README.md` (bảng mapping kèm link W&B) và rà soát chéo Poster A2 cùng Kiên, Huy trước khi bảo vệ.
