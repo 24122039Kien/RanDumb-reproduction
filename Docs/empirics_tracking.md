@@ -1,0 +1,301 @@
+# Theo dõi các phiên Kaggle phần Empirics
+
+Sổ theo dõi 6 phiên chạy theo bảng ở [empirics_run_guide.md](empirics_run_guide.md) mục 2b. Số liệu trong file được sinh bằng script đọc W&B API công khai (nhóm W&B theo notebook) và `Docs/e1-e8-B/e8b_summary.csv`, không gõ tay.
+
+**Cập nhật lần cuối:** 05/12/2026
+
+## 1. Tình trạng các phiên
+
+| Phiên | Người | Notebook | Setting | Trạng thái | Kaggle | Run W&B | Kiểm tra |
+|---|---|---|---|---|---|---|---|
+| 1 | Đăng | 07 λ × D | `DATASETS = ["cifar10"]` | **Xong** | [07-dang](https://www.kaggle.com/code/bokinnguyn/07-dang) | 14/14 `finished` | Khớp E8-B 4/4 (lệch 0,00) |
+| 2 | Kiên | 07 λ × D | `DATASETS = ["cifar100"]` | **Xong** | [07-empircs](https://www.kaggle.com/code/bokinnguyn/07-empircs) | 14/14 `finished` | Khớp E8-B 4/4 (lệch 0,00) |
+| 3 | Huy | 06 biến đổi ảnh | `SEEDS = [0]` | **Xong** | [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06) | 1/1 `finished` | Ảnh sạch khớp E1 seed 0 (lệch 0,00) |
+| 4 | Kiên | 05 drift | `SEEDS = [0]` | **Xong** | [randumb-05-empirics](https://www.kaggle.com/code/bokinnguyn/randumb-05-empirics) | 10/10 `finished` | Mốc `none` khớp E8-B (lệch 0,00) |
+| 5 | Huy | 06 biến đổi ảnh | `SEEDS = [1, 2]` | Chưa chạy | | 0/2 | |
+| 6 | Đăng | 05 drift | `SEEDS = [1, 2]` | **Xong** | [notebook05-dang](https://www.kaggle.com/code/phmhonghing/notebook05-dang) | 20/20 `finished` | Mốc `none` 50.32 / 50.16, gần seed 0 (50.04) |
+
+Tổng: 59/61 run.
+
+### File output đã tải về repo
+
+Tải từ tab Output của Kaggle (API output công khai), đặt trong `Docs/empirics/`. Mỗi thư mục là một phiên, giữ nguyên tên file notebook ghi ra.
+
+| Thư mục | Phiên | Nội dung | Đối chiếu với W&B |
+|---|---|---|---|
+| [empirics/lambda-d-cifar10/](empirics/lambda-d-cifar10/) | 1 | `lambda_d_runs.csv`, `lambda_d_gap.csv`, `run_ids.csv`, 14 JSON, `fig_lambda_d.png` | 14/14 dòng khớp `final_accuracy` |
+| [empirics/lambda-d-cifar100/](empirics/lambda-d-cifar100/) | 2 | `lambda_d_runs.csv`, `lambda_d_gap.csv`, `run_ids.csv`, 14 JSON, `fig_lambda_d.png` | 14/14 dòng khớp `final_accuracy` |
+| [empirics/shift-seed0/](empirics/shift-seed0/) | 3 | `shift_runs.csv`, `shift_summary.csv`, `run_ids.csv`, 1 JSON, `fig_shift.png` | 66/66 giá trị khớp |
+| [empirics/drift-seed12/](empirics/drift-seed12/) | 6 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 20 JSON, `fig_drift.png` | 294/294 giá trị metric khớp |
+| [empirics/drift-seed0/](empirics/drift-seed0/) | 4 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 10 JSON, `fig_drift.png` | 147/147 giá trị metric khớp |
+
+Hình trong các thư mục này là hình của từng phiên. Hình gộp cho poster sẽ vẽ lại từ các `*_runs.csv` khi đủ phiên.
+
+## 2. Phiên 2: notebook 07, CIFAR-100
+
+- Số run: 14, trạng thái: `finished`
+- Commit code: `24853a2` (merge vào `main` ngày 04/12), `git_dirty = False`, GPU: Tesla T4
+- Thời gian (giờ VN, theo W&B): 05/12 06:38 → 05/12 07:04, khoảng 26 phút cho cả phiên. Ước lượng 20–30 phút trong hướng dẫn là đúng.
+
+### Kết quả
+
+| D | λ cố định: acc (%) | run | λ tương đối: acc (%) | run | λ tương đối | tương đối − cố định | t tích lũy (s) | t giải (s) | VRAM đỉnh (GiB) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1,000 | 21.39 | [bzeja882](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/bzeja882) | 21.18 | [h8wn25nt](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/h8wn25nt) | 4.89e-05 | -0.21 | 8.8 | 0.01 | 0.07 |
+| 2,000 | 22.80 | [jaqf78ys](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/jaqf78ys) | 22.78 | [7poxbteo](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/7poxbteo) | 2.50e-05 | -0.02 | 14.3 | 0.03 | 0.13 |
+| 5,000 | 24.47 | [3ipuif7h](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/3ipuif7h) | 24.47 | [ps4gn473](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/ps4gn473) | 1.00e-05 | +0.00 | 38.2 | 0.33 | 0.51 |
+| 10,000 | 25.41 | [vyzr6bj4](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/vyzr6bj4) | 25.85 | [vaogzbsm](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/vaogzbsm) | 5.00e-06 | +0.44 | 116.7 | 1.70 | 1.75 |
+| 15,000 | 25.99 | [b6xvfreh](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/b6xvfreh) | 26.42 | [nxrfkkdz](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/nxrfkkdz) | 3.33e-06 | +0.43 | 235.5 | 5.39 | 3.74 |
+| 20,000 | 26.11 | [h42hw36i](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/h42hw36i) | 27.30 | [041twr6f](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/041twr6f) | 2.48e-06 | +1.19 | 393.5 | 12.34 | 6.47 |
+| 25,000 | 25.94 | [8ditr4oo](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/8ditr4oo) | 27.26 | [430bal47](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/430bal47) | 2.00e-06 | +1.32 | 597.6 | 23.86 | 9.95 |
+
+Thời gian và VRAM là của một lần tích lũy dùng chung cho cả hai cách đặt λ, nên cột lấy theo run λ cố định.
+
+- Tăng từ D = 1.000 lên 25.000 (λ cố định): +4.55 điểm
+- Tăng từ D = 1.000 lên 25.000 (λ tương đối): +6.08 điểm
+- Độ dốc log-log `time_accumulate_s` từ D = 5.000 đến 25.000: 1.71 (lý thuyết 2 khi phần N·D² chiếm ưu thế; phần tạo đặc trưng N·d·D chỉ tăng bậc 1 nên kéo độ dốc xuống)
+- Độ dốc log-log `time_solve_s` từ D = 5.000 đến 25.000: 2.65 (lý thuyết 3)
+- Độ dốc log-log `peak_vram_gb` từ D = 5.000 đến 25.000: 1.85 (lý thuyết 2)
+
+### Kiểm tra code với E8-B (seed 0, shrink = oas)
+
+| D | cách đặt λ | E8-B | run E8-B | 07 | lệch |
+|---|---|---|---|---|---|
+| 5,000 | fixed | 24.47 | [xapu5k41](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/xapu5k41) | 24.47 | +0.00 |
+| 5,000 | relative | 24.47 | [wfrrmhd0](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/wfrrmhd0) | 24.47 | +0.00 |
+| 25,000 | fixed | 25.94 | [wxp5zmpn](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/wxp5zmpn) | 25.94 | +0.00 |
+| 25,000 | relative | 27.26 | [o4ra6gkm](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/o4ra6gkm) | 27.26 | +0.00 |
+
+### Nhận xét sơ bộ (1 seed)
+
+- **Chênh lệch λ tương đối − λ cố định lớn dần theo D:** +0.44 ở D = 10.000, +1.32 ở D = 25.000. Cả hai cách đều đạt đỉnh ở D = 20.000 rồi giảm nhẹ ở D = 25.000 (λ cố định 26.11 → 25.94, λ tương đối 27.30 → 27.26), nên điểm đứng được là khoảng cách tăng theo D, không phải "chỉ λ cố định bão hòa". Kết quả này khớp lập luận rằng phương sai mỗi chiều RFF tỉ lệ 1/D, nên λ cố định thành điều chuẩn ngày càng mạnh khi D tăng.
+- **Ở D nhỏ, λ tương đối kém hơn một chút** (−0.21 ở D = 1.000), vì α được hiệu chỉnh tại D = 5.000 nên ở D = 1.000 nó cho λ ≈ 4.9e-5, lớn hơn λ của bài. Khi đưa lên poster cần nói rõ điểm này, không viết "λ tương đối luôn tốt hơn".
+- **So với Hình 3 của bài:** bài ghi CIFAR-100 tăng 7.0 điểm từ 1K lên 25K; λ cố định của nhóm tăng 4.55. Hai số khác cấu hình (E1 của nhóm ở D = 25.000 là 25.94 so với 28.6 của bài), nên chỉ so xu hướng, không so tuyệt đối.
+- **Chi phí:** thời gian giải tăng theo bậc ≈ 2.65 và VRAM theo bậc ≈ 1.85, gần cận D³ và D². Dữ liệu này dùng được cho hạn chế về chi phí.
+
+## 3. Phiên 1: notebook 07, CIFAR-10
+
+- Số run: 14, trạng thái: `finished`
+- Commit code: `24853a2`, `git_dirty = False`, GPU: Tesla T4
+- Kaggle: [07-dang](https://www.kaggle.com/code/bokinnguyn/07-dang)
+- Thời gian (giờ VN, theo W&B): 05/12 07:55 → 05/12 08:21, khoảng 26 phút cho cả phiên.
+
+### Kết quả
+
+| D | λ cố định: acc (%) | run | λ tương đối: acc (%) | run | λ tương đối | tương đối − cố định | t tích lũy (s) | t giải (s) | VRAM đỉnh (GiB) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1,000 | 45.51 | [l1jfqr1x](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/l1jfqr1x) | 44.88 | [yoec1p2b](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/yoec1p2b) | 4.88e-05 | -0.63 | 5.5 | 0.01 | 0.07 |
+| 2,000 | 48.05 | [quxks4f9](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/quxks4f9) | 47.36 | [8c6w36i6](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/8c6w36i6) | 2.51e-05 | -0.69 | 11.1 | 0.02 | 0.13 |
+| 5,000 | 50.04 | [coao1z46](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/coao1z46) | 50.04 | [ld236qyt](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/ld236qyt) | 1.00e-05 | +0.00 | 34.8 | 0.33 | 0.50 |
+| 10,000 | 51.39 | [3zzyfazo](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/3zzyfazo) | 52.08 | [seuv1qgo](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/seuv1qgo) | 5.00e-06 | +0.69 | 113.6 | 1.62 | 1.73 |
+| 15,000 | 51.78 | [grgonl4y](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/grgonl4y) | 53.08 | [qnmn9468](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qnmn9468) | 3.34e-06 | +1.30 | 232.4 | 5.17 | 3.71 |
+| 20,000 | 52.24 | [nqw7qc6x](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/nqw7qc6x) | 54.77 | [vj1iocqs](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/vj1iocqs) | 2.48e-06 | +2.53 | 391.1 | 11.95 | 6.43 |
+| 25,000 | 52.18 | [4p7e6hh2](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/4p7e6hh2) | 54.36 | [hmxqcq9h](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/hmxqcq9h) | 2.00e-06 | +2.18 | 594.1 | 23.21 | 9.90 |
+
+- Tăng từ D = 1.000 lên 25.000 (λ cố định): +6.67 điểm
+- Tăng từ D = 1.000 lên 25.000 (λ tương đối): +9.48 điểm
+- Độ dốc log-log `time_accumulate_s` từ D = 5.000 đến 25.000: 1.76 (lý thuyết 2 khi phần N·D² chiếm ưu thế)
+- Độ dốc log-log `time_solve_s` từ D = 5.000 đến 25.000: 2.64 (lý thuyết 3)
+- Độ dốc log-log `peak_vram_gb` từ D = 5.000 đến 25.000: 1.86 (lý thuyết 2)
+
+### Kiểm tra code với E8-B (seed 0, shrink = oas)
+
+| D | cách đặt λ | E8-B | run E8-B | 07 | lệch |
+|---|---|---|---|---|---|
+| 5,000 | fixed | 50.04 | [fko9ubv1](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/fko9ubv1) | 50.04 | +0.00 |
+| 5,000 | relative | 50.04 | [l7oqvqvv](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/l7oqvqvv) | 50.04 | +0.00 |
+| 25,000 | fixed | 52.18 | [t2wnwvb4](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/t2wnwvb4) | 52.18 | +0.00 |
+| 25,000 | relative | 54.36 | [mkmovd2g](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/mkmovd2g) | 54.36 | +0.00 |
+
+### Nhận xét sơ bộ (1 seed)
+
+- **Chênh lệch λ tương đối − λ cố định tăng theo D, giống CIFAR-100:** −0.63 ở D = 1.000, +0.69 ở D = 10.000, +2.53 ở D = 20.000, +2.18 ở D = 25.000 (điểm cuối giảm nhẹ, nên là xu hướng tăng chứ không tăng đều). Mức chênh trên CIFAR-10 lớn hơn CIFAR-100 (+1.32 ở D = 25.000).
+- **Cả hai cách đặt λ đều đạt đỉnh ở D = 20.000** rồi giảm nhẹ ở D = 25.000 (λ cố định 52.24 → 52.18, λ tương đối 54.77 → 54.36). Vì vậy không nên viết "λ cố định bão hòa còn λ tương đối thì không"; bằng chứng đứng được là **khoảng cách giữa hai cách tăng theo D**.
+- **So với Hình 3 của bài:** bài ghi CIFAR-10 tăng 10.4 điểm từ 1K lên 25K; λ cố định của nhóm tăng 6.67, λ tương đối tăng 9.48. Chỉ so xu hướng (cấu hình khác bài, E1 của nhóm 52.18 so với 55.6).
+- **Chi phí:** độ dốc thời gian giải 2.64, VRAM 1.86, gần như trùng CIFAR-100 (2.65, 1.85), đúng vì chi phí phụ thuộc D chứ không phụ thuộc số lớp.
+
+## 4. Phiên 4: notebook 05, drift, CIFAR-10 seed 0
+
+- Số run: 10, trạng thái: `finished`
+- Commit code: `24853a2`, `git_dirty = False`, GPU: Tesla T4
+- Thời gian (giờ VN, theo W&B): 05/12 07:11 → 05/12 07:25, khoảng 14 phút cho cả phiên
+- Cấu hình: D = 5.000, λ = 1e-5, OAS, flip, 10 giai đoạn, drift tăng tuyến tính tới mức cuối
+- **Kiểm tra code:** mốc `none` của RanDumb gốc là 50.04, bằng E8-B CIFAR-10 D = 5.000 λ cố định ([fko9ubv1](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/fko9ubv1), 50.04). Đúng như mong đợi: không có drift thì luồng 10 giai đoạn cho cùng thống kê với chạy một lần.
+
+"Cuối" là độ chính xác trên tập test theo phân bố cuối luồng; "cũ" là trên tập test theo phân bố ban đầu.
+
+| Drift | Mức | RanDumb gốc: cuối / cũ | β = 0.5: cuối / cũ | β = 0.8: cuối / cũ | run |
+|---|---|---|---|---|---|
+| none | – | 50.04 / 50.04 | 48.16 / 48.16 | 49.83 / 49.83 | [eet90gou](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/eet90gou) |
+| concept | 1 | 45.76 / 46.47 | 47.96 / 39.89 | 49.26 / 42.17 | [rihcbxuc](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/rihcbxuc) |
+| concept | 2 | 39.94 / 39.94 | 47.64 / 28.78 | 48.67 / 31.07 | [gwdl0igk](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/gwdl0igk) |
+| concept | 3 | 35.63 / 35.91 | 47.27 / 21.24 | 47.74 / 23.88 | [9qd0qyzo](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/9qd0qyzo) |
+| concept | 4 | 31.93 / 31.05 | 47.11 / 13.92 | 46.83 / 16.25 | [q24z82ho](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/q24z82ho) |
+| concept | 5 | 28.81 / 27.80 | 47.25 / 8.35 | 46.74 / 10.32 | [izpdataw](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/izpdataw) |
+| covariate | 30 | 44.52 / 47.70 | 45.43 / 39.71 | 45.33 / 45.48 | [oykvajg4](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/oykvajg4) |
+| covariate | 60 | 39.90 / 45.54 | 44.25 / 32.37 | 42.67 / 42.20 | [majyjoar](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/majyjoar) |
+| covariate | 90 | 36.91 / 42.77 | 41.26 / 22.63 | 40.17 / 36.39 | [cgya0jnz](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/cgya0jnz) |
+| covariate | 180 | 40.21 / 39.86 | 46.17 / 22.22 | 45.04 / 27.88 | [aakdxs4x](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/aakdxs4x) |
+
+Lớp bị đổi nhãn và lớp giữ nguyên (drift concept, độ chính xác trên phân bố cuối, đổi / giữ). Ở mức 5 mọi lớp đều bị đổi nên không có cột "giữ":
+
+| Mức | RanDumb gốc | β = 0.5 | β = 0.8 |
+|---|---|---|---|
+| 1 | 18.05 / 52.69 | 43.65 / 49.04 | 39.60 / 51.67 |
+| 2 | 23.88 / 50.65 | 49.92 / 46.12 | 47.48 / 49.47 |
+| 3 | 24.33 / 52.57 | 48.22 / 45.85 | 46.05 / 50.27 |
+| 4 | 28.45 / 45.85 | 49.47 / 37.65 | 47.89 / 42.60 |
+| 5 | 28.81 / – | 47.25 / – | 46.74 / – |
+
+- Thời gian mỗi run (luồng 10 giai đoạn, cả 3 phương pháp): 77–83 s
+
+### Nhận xét sơ bộ (1 seed)
+
+- **Drift concept là bằng chứng mạnh nhất:** RanDumb gốc giảm từ 50.04 xuống 28.81 khi đổi nhãn đủ 5 cặp lớp, còn bản có hệ số quên β = 0.5 gần như giữ nguyên (47.25). Bảng đổi / giữ cho thấy nguyên nhân: ở mức 1, các lớp bị đổi nhãn chỉ đạt 18.05 với RanDumb gốc, so với 43.65 khi có hệ số quên. Thống kê tích lũy vẫn giữ trung bình lớp của dữ liệu cũ.
+- **Cái giá của hệ số quên:** độ chính xác trên phân bố cũ giảm mạnh (β = 0.5: 8.35 ở mức 5), và khi không có drift thì thấp hơn RanDumb gốc (48.16 so với 50.04). Đây là đánh đổi giữa thích nghi và nhớ, cần nói rõ trên poster.
+- **Drift covariate cùng xu hướng nhưng yếu hơn**, và **không đơn điệu**: RanDumb gốc ở 180° (40.21) cao hơn ở 90° (36.91). Chưa có giải thích kiểm chứng được, và với 1 seed cũng chưa biết đây là xu hướng thật hay nhiễu. Một giả thuyết cần kiểm tra: ảnh xoay 180° chỉ đảo vị trí theo cả hai trục, nên bố cục màu (trời, nền) gần ảnh gốc hơn ảnh xoay 90°. Tạm thời nên dùng drift concept làm hình chính, đợi seed 1, 2 rồi mới kết luận phần covariate. **Cập nhật:** seed 1, 2 cho cùng hiện tượng, xem mục 5.
+
+## 5. Phiên 6: notebook 05, drift, CIFAR-10 seed 1, 2 và tổng hợp 3 seed
+
+- Số run: 20, trạng thái: `finished`, không có tên run trùng trên W&B
+- Commit code: `24853a2`, `git_dirty = False`, GPU: Tesla T4
+- Kaggle: [notebook05-dang](https://www.kaggle.com/code/phmhonghing/notebook05-dang) (tài khoản Kaggle khác, cùng W&B project)
+- Thời gian (giờ VN, theo W&B): 05/12 08:14 → 05/12 08:44, khoảng 29 phút cho 2 seed
+- `drift_runs.csv` của phiên khớp W&B 294/294 giá trị metric. Danh sách run từng seed nằm trong [empirics/drift-seed12/run_ids.csv](empirics/drift-seed12/run_ids.csv).
+- **Kiểm tra code:** seed 1, 2 không có số đối chiếu (E8-B chỉ chạy seed 0). Mốc `none` của RanDumb gốc theo seed: seed 0 là 50.04, seed 1 là 50.32, seed 2 là 50.16, chênh nhau dưới 0,3 điểm, hợp lý cho dao động do seed.
+
+Bảng dưới gộp `drift-seed0/drift_runs.csv` và `drift-seed12/drift_runs.csv` bằng script, độ lệch chuẩn tính với ddof = 1.
+
+Độ chính xác trên phân bố cuối (%, trung bình ± độ lệch chuẩn qua 3 seed):
+
+| Drift | Mức | RanDumb gốc | β = 0.5 | β = 0.8 |
+|---|---|---|---|---|
+| none | – | 50.17 ± 0.14 | 48.35 ± 0.17 | 50.02 ± 0.17 |
+| concept | 1 | 45.83 ± 1.25 | 48.14 ± 0.16 | 49.08 ± 0.30 |
+| concept | 2 | 40.70 ± 1.18 | 47.93 ± 0.25 | 48.21 ± 0.48 |
+| concept | 3 | 36.34 ± 0.86 | 47.72 ± 0.39 | 47.32 ± 0.39 |
+| concept | 4 | 32.47 ± 0.75 | 47.47 ± 0.36 | 46.84 ± 0.44 |
+| concept | 5 | 27.81 ± 0.86 | 47.45 ± 0.20 | 46.50 ± 0.62 |
+| covariate | 30 | 44.49 ± 0.07 | 45.19 ± 0.24 | 45.50 ± 0.15 |
+| covariate | 60 | 39.74 ± 0.24 | 43.82 ± 0.44 | 42.66 ± 0.37 |
+| covariate | 90 | 36.73 ± 0.30 | 41.17 ± 0.20 | 40.45 ± 0.48 |
+| covariate | 180 | 39.64 ± 0.66 | 45.69 ± 0.45 | 44.46 ± 0.57 |
+
+Độ chính xác trên phân bố cũ (%, trung bình ± độ lệch chuẩn qua 3 seed):
+
+| Drift | Mức | RanDumb gốc | β = 0.5 | β = 0.8 |
+|---|---|---|---|---|
+| none | – | 50.17 ± 0.14 | 48.35 ± 0.17 | 50.02 ± 0.17 |
+| concept | 1 | 46.02 ± 1.63 | 40.23 ± 2.37 | 42.22 ± 2.63 |
+| concept | 2 | 40.28 ± 0.32 | 30.45 ± 1.52 | 32.53 ± 1.32 |
+| concept | 3 | 35.98 ± 1.53 | 22.86 ± 2.47 | 25.00 ± 2.34 |
+| concept | 4 | 31.82 ± 1.01 | 15.42 ± 1.45 | 17.53 ± 1.39 |
+| concept | 5 | 27.20 ± 1.68 | 7.43 ± 1.66 | 9.16 ± 2.00 |
+| covariate | 30 | 47.18 ± 0.49 | 39.20 ± 0.69 | 44.94 ± 0.75 |
+| covariate | 60 | 45.37 ± 0.32 | 32.52 ± 0.27 | 42.20 ± 0.25 |
+| covariate | 90 | 42.84 ± 0.29 | 23.16 ± 0.46 | 35.95 ± 0.39 |
+| covariate | 180 | 39.94 ± 0.08 | 22.47 ± 0.22 | 28.18 ± 0.26 |
+
+RanDumb gốc, drift covariate, phân bố cuối, theo từng seed:
+
+```
+level    30     60     90     180
+seed                             
+0      44.52  39.90  36.91  40.21
+1      44.55  39.46  36.39  38.92
+2      44.41  39.86  36.90  39.78
+
+```
+
+### Nhận xét (3 seed)
+
+- **Drift concept đứng vững qua 3 seed:** RanDumb gốc giảm từ 50.17 ± 0.14 xuống 27.81 ± 0.86 ở mức 5; β = 0.5 giữ 47.45 ± 0.20. Khoảng cách lớn hơn nhiều so với độ lệch chuẩn, nên dùng được làm hình chính trên poster.
+- **Đánh đổi của hệ số quên cũng ổn định:** trên phân bố cũ, β = 0.5 còn 7.43 ± 1.66 ở mức 5 (RanDumb gốc 27.20 ± 1.68); khi không có drift, β = 0.5 thấp hơn RanDumb gốc 1.82 điểm (48.35 so với 50.17).
+- **Hiện tượng 180° cao hơn 90° lặp lại ở cả 3 seed** (bảng theo seed ở trên), nên không phải nhiễu. Vẫn chưa có giải thích kiểm chứng được; nếu đưa covariate lên poster thì chỉ nên nói xu hướng ở 30°–90° và ghi rõ điểm 180° là quan sát chưa giải thích.
+
+## 6. Phiên 3: notebook 06, biến đổi ảnh test, CIFAR-10 seed 0
+
+- Run: [jk3u75x7](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/jk3u75x7) (`Emp-shift-cifar10-D25000-seed0`), trạng thái `finished`. Mọi mức biến đổi nằm trong một run, mỗi mức là một metric `randumb/<biến đổi>/<mức>` hoặc `ncm_pixel/<biến đổi>/<mức>`.
+- Commit code: `24853a2`, `git_dirty = False`, GPU: Tesla T4
+- Kaggle: [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06)
+- Thời gian: phần học 602 s (theo log Kaggle); run W&B được ghi lúc 05/12 08:46 giờ VN, sau khi tính xong.
+- `shift_runs.csv` của phiên khớp W&B 66/66 giá trị.
+- **Kiểm tra code:** log Kaggle in `ảnh sạch 52.18% (E1 52.18, x3s3o6nj, lệch -0.00)`. Ảnh sạch khớp E1 seed 0 ([x3s3o6nj](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/x3s3o6nj)).
+- Cấu hình: D = 25.000, λ = 1e-5, OAS, flip, giống E1. Đường so sánh là NCM trên pixel (không có RFF, không khử tương quan).
+
+Seed: [0]. Mỗi ô: độ chính xác % (giữ lại % so với ảnh sạch cùng phương pháp).
+
+**Dịch (k, k) px, điền đen**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.18 (100.0%) | 30.22 (100.0%) |
+| 1 | 42.25 (81.0%) | 27.56 (91.2%) |
+| 2 | 28.77 (55.1%) | 20.48 (67.8%) |
+| 3 | 21.65 (41.5%) | 14.57 (48.2%) |
+| 4 | 18.08 (34.6%) | 11.48 (38.0%) |
+| 6 | 13.87 (26.6%) | 10.24 (33.9%) |
+| 8 | 14.44 (27.7%) | 10.09 (33.4%) |
+
+**Dịch (k, k) px, lặp biên**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.18 (100.0%) | 30.22 (100.0%) |
+| 1 | 50.55 (96.9%) | 29.91 (99.0%) |
+| 2 | 46.51 (89.1%) | 29.04 (96.1%) |
+| 3 | 41.41 (79.4%) | 28.08 (92.9%) |
+| 4 | 36.12 (69.2%) | 26.95 (89.2%) |
+| 6 | 28.08 (53.8%) | 24.44 (80.9%) |
+| 8 | 23.62 (45.3%) | 22.19 (73.4%) |
+
+**Xoay (độ)**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.18 (100.0%) | 30.22 (100.0%) |
+| 5 | 45.74 (87.7%) | 29.48 (97.6%) |
+| 10 | 39.13 (75.0%) | 26.75 (88.5%) |
+| 15 | 32.56 (62.4%) | 23.84 (78.9%) |
+| 30 | 20.64 (39.6%) | 18.45 (61.1%) |
+| 45 | 17.06 (32.7%) | 16.83 (55.7%) |
+| 90 | 21.64 (41.5%) | 21.77 (72.0%) |
+
+**Cộng độ sáng (thang 0–1)**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| -0.3 | 46.34 (88.8%) | 28.09 (93.0%) |
+| -0.2 | 50.55 (96.9%) | 29.21 (96.7%) |
+| -0.1 | 52.79 (101.2%) | 29.89 (98.9%) |
+| 0 | 52.18 (100.0%) | 30.22 (100.0%) |
+| 0.1 | 49.39 (94.7%) | 30.38 (100.5%) |
+| 0.2 | 43.92 (84.2%) | 29.86 (98.8%) |
+| 0.3 | 37.34 (71.6%) | 27.52 (91.1%) |
+
+**Nhân hệ số**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0.5 | 52.30 (100.2%) | 30.19 (99.9%) |
+| 0.75 | 52.23 (100.1%) | 30.24 (100.1%) |
+| 1 | 52.18 (100.0%) | 30.22 (100.0%) |
+| 1.25 | 51.49 (98.7%) | 30.58 (101.2%) |
+| 1.5 | 49.30 (94.5%) | 30.89 (102.2%) |
+
+### Nhận xét sơ bộ (1 seed)
+
+- **RFF trên pixel nhạy với dịch ảnh hơn chính pixel thô.** Dùng bản lặp biên để tách hiệu ứng dịch khỏi hiệu ứng viền đen: dịch 4 px, RanDumb giữ 69.2% độ chính xác, NCM trên pixel giữ 89.2%; dịch 8 px là 45.3% so với 73.4%. RanDumb vẫn cao hơn về số tuyệt đối ở mọi mức, nhưng lợi thế co lại từ 21.96 điểm (ảnh sạch) xuống 1.43 điểm (dịch 8 px).
+- **Xoay cũng cho cùng xu hướng:** xoay 15°, RanDumb giữ 62.4%, NCM giữ 78.9%. Ở 45° hai phương pháp gần bằng nhau (17.06 và 16.83). Xoay 90° cao hơn xoay 45° ở cả hai phương pháp, có thể vì xoay 90° không tạo góc đen; điều này giống hiện tượng 180° cao hơn 90° ở notebook 05, nhưng mình chưa kiểm chứng.
+- **Bản điền đen giảm mạnh hơn bản lặp biên** (dịch 1 px: 81.0% so với 96.9% với RanDumb), cho thấy viền đen tự nó gây hại thêm vì làm đổi chuẩn L2 của ảnh. Khi đưa lên poster nên dùng bản lặp biên để nói về tính không bất biến với dịch chuyển, tránh lẫn hai hiệu ứng.
+- **Nhân hệ số ≤ 1 không đổi độ chính xác** (100.2%, 100.1%), đúng như dự đoán vì chuẩn hóa L2 khử phép nhân. Chỉ giảm khi hệ số > 1, do pixel bị cắt ở 1. Đây là kiểm tra tính chất của chuẩn hóa, không phải hạn chế.
+- **Cộng độ sáng làm RanDumb giảm nhiều hơn NCM**, nhất là chiều sáng lên (+0.3: 71.6% so với 91.1%), vì phép cộng không bị chuẩn hóa L2 khử.
+
+## 7. Việc tiếp theo
+
+- [x] Phiên 1 (Đăng): 07 CIFAR-10.
+- [x] Phiên 3 (Huy): 06 seed 0.
+- [x] Phiên 4 (Kiên): 05 seed 0.
+- [x] Phiên 6 (Đăng): 05 seed 1, 2.
+- [ ] Phiên 5 (Huy): 06 seed 1, 2. Ảnh sạch phải khớp E1 seed 1, 2 (52.52 và 52.38, lấy từ `Docs/e1-e8-B/e1_summary.csv`); notebook tự in dòng kiểm tra.
+- [ ] 07 đã đủ cả hai dataset: vẽ hình gộp từ W&B/CSV, chọn 2 hạn chế cho poster.

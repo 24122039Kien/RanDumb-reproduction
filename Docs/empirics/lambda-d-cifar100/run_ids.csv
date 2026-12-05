@@ -1,0 +1,15 @@
+name,run_id,wandb_url
+Emp-lamD-cifar100-D5000-fixed-seed0,3ipuif7h,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/3ipuif7h
+Emp-lamD-cifar100-D5000-relative-seed0,ps4gn473,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/ps4gn473
+Emp-lamD-cifar100-D1000-fixed-seed0,bzeja882,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/bzeja882
+Emp-lamD-cifar100-D1000-relative-seed0,h8wn25nt,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/h8wn25nt
+Emp-lamD-cifar100-D2000-fixed-seed0,jaqf78ys,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/jaqf78ys
+Emp-lamD-cifar100-D2000-relative-seed0,7poxbteo,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/7poxbteo
+Emp-lamD-cifar100-D10000-fixed-seed0,vyzr6bj4,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/vyzr6bj4
+Emp-lamD-cifar100-D10000-relative-seed0,vaogzbsm,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/vaogzbsm
+Emp-lamD-cifar100-D15000-fixed-seed0,b6xvfreh,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/b6xvfreh
+Emp-lamD-cifar100-D15000-relative-seed0,nxrfkkdz,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/nxrfkkdz
+Emp-lamD-cifar100-D20000-fixed-seed0,h42hw36i,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/h42hw36i
+Emp-lamD-cifar100-D20000-relative-seed0,041twr6f,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/041twr6f
+Emp-lamD-cifar100-D25000-fixed-seed0,8ditr4oo,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/8ditr4oo
+Emp-lamD-cifar100-D25000-relative-seed0,430bal47,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/430bal47
