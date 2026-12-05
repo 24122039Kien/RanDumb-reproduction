@@ -62,6 +62,7 @@ Nhóm dự kiến chọn **Core scope** (chưa chốt). Chi tiết từng bướ
 | [notebooks/](notebooks/) | Notebook Kaggle cho từng thực nghiệm |
 | [tests/](tests/) | Kiểm thử bắt buộc trước khi chạy thực nghiệm |
 | [verification/](verification/) | Script kiểm chứng với code gốc, không chứa code gốc |
+| [poster/](poster/) | Poster A2 (pptx), script sinh poster, đối chiếu số với W&B, bản cho Canva và hướng dẫn trình bày seminar |
 | [data/](data/) | Nơi lưu dữ liệu tải về và cache khi chạy; nội dung không được commit |
 
 Trạng thái `src/randumb/`: toàn bộ module đã có trên `main`. Đặc trưng ViT cho E2 nằm ở `vit_features.py`, NCM ở `baselines.py`. Mốc cập nhật xem [Docs/report3.md](Docs/report3.md) và [Docs/report4.md](Docs/report4.md).
@@ -154,6 +155,15 @@ Phần poster. Ba hạn chế được kiểm chứng bằng thí nghiệm riên
 | Thống kê tích lũy không biết quên | μ_c và A cộng mọi mẫu với trọng số 1 mãi mãi; khi nhãn một lớp đổi giữa luồng, phần cũ chỉ loãng theo 1/n | [05_empirics_drift.ipynb](notebooks/05_empirics_drift.ipynb): CIFAR-10, D = 5.000, luồng 10 giai đoạn, k cặp lớp đổi nhãn, 3 seed | [nhóm Emp-drift](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/groups/Emp-drift), 30 run | Đổi 5 cặp: RanDumb gốc 50,17 → 27,81 ± 0,86; hệ số quên β = 0,5 giữ 47,45 ± 0,20, đổi lại còn 7,43 trên phân bố ban đầu | Có |
 | RFF trên pixel không bất biến với dịch chuyển | W dày đặc nhân vào vector pixel; kernel exp(−γ‖x − x′‖²) chỉ nhìn khoảng cách từng pixel, không có chia sẻ trọng số hay pooling | [06_empirics_shift.ipynb](notebooks/06_empirics_shift.ipynb): học trên CIFAR-10 sạch (như E1), biến đổi ảnh test, so với NCM trên pixel, 3 seed | [jk3u75x7](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/jk3u75x7), [qf8vbgw5](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qf8vbgw5), [zt3o823e](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/zt3o823e) | Dịch 4 px (lặp biên): RanDumb giữ 69,0%, NCM giữ 89,2%; khoảng cách 22,1 → 1,4 điểm khi dịch 8 px | Có |
 | λ cố định tương tác với D | Phương sai mỗi chiều RFF tỉ lệ 1/D, nên cùng một λ là điều chuẩn mạnh dần khi D tăng | [07_empirics_lambda_d.ipynb](notebooks/07_empirics_lambda_d.ipynb): CIFAR-10/100, D từ 1.000 đến 25.000, λ cố định so với λ = α·trace(S)/D (α chỉnh tại D = 5.000), seed 0 | [nhóm Emp-lambdaD](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/groups/Emp-lambdaD), 28 run | Ở D = 25.000, λ tương đối hơn λ cố định 2,18 (CIFAR-10) và 1,32 (CIFAR-100) | Không, chi tiết bên dưới |
+
+### Thử khắc phục hạn chế 2: tăng cường khi học
+
+[08_empirics_shift_aug.ipynb](notebooks/08_empirics_shift_aug.ipynb): mỗi ảnh huấn luyện học thêm 2 bản xoay ngẫu nhiên ±15° rồi dịch ngẫu nhiên ±4 px (lặp biên); RanDumb vẫn một lượt, chỉ cộng thêm mẫu vào μ_c và A. Cùng CIFAR-10, D = 25.000, so với 06 cùng seed; 3 seed, [nhóm Emp-shiftaug](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/groups/Emp-shiftaug): [car4s7in](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/car4s7in), [j8ndg8kr](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/j8ndg8kr), [a2kkhoav](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/a2kkhoav).
+
+- Xoay 15°: +14,58 ± 0,69 điểm; xoay 30° (ngoài khoảng đã học): +17,26 ± 0,89 điểm.
+- Dịch 4 px lặp biên: chỉ +2,07 ± 0,24 điểm; độ chính xác giữ lại ở 4 px là 74,5% (không tăng cường: 69,0%).
+- Ảnh sạch: −1,11 ± 0,26 điểm.
+- Kết luận: với 2 bản tăng cường mỗi ảnh, cách này bù được phép xoay nhưng gần như không bù được phép dịch, nên hạn chế 2 vẫn đứng. Chưa thử nhiều bản hơn hay lưới dịch đều.
 
 ### Hạn chế 3: λ cố định và số chiều D
 

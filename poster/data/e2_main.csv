@@ -1,0 +1,17 @@
+run_id,name,dataset,backbone,method,final_accuracy,paper_accuracy,n_duplicates,wandb_url
+u6z1f3hr,E2-cifar100-in1k-ncm-seed0,cifar100,in1k,ncm,82.68000030517578,78.3,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/u6z1f3hr
+iap1teh9,E2-cifar100-in1k-randumb-seed0,cifar100,in1k,randumb,87.79000091552734,84.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/iap1teh9
+658h5g12,E2-cifar100-in21k-ncm-seed0,cifar100,in21k,ncm,79.27999877929688,83.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/658h5g12
+qgyoenv0,E2-cifar100-in21k-randumb-seed0,cifar100,in21k,randumb,88.26000213623047,86.8,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qgyoenv0
+o31zb7vu,E2-cub-in1k-ncm-seed0,cub,in1k,ncm,84.20780181884766,84.8,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/o31zb7vu
+4xbdp2lr,E2-cub-in1k-randumb-seed0,cub,in1k,randumb,86.88298797607422,88,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/4xbdp2lr
+gqarb26i,E2-cub-in21k-ncm-seed0,cub,in21k,ncm,84.01795196533203,86.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/gqarb26i
+gwcehtms,E2-cub-in21k-randumb-seed0,cub,in21k,randumb,86.71038818359375,88.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/gwcehtms
+a6t2exh4,E2-imagenet-a-in1k-ncm-seed0,imagenet-a,in1k,ncm,44.133331298828125,44.3,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/a6t2exh4
+6tvoh895,E2-imagenet-a-in1k-randumb-seed0,imagenet-a,in1k,randumb,55,49.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/6tvoh895
+2i13quhv,E2-imagenet-a-in21k-ncm-seed0,imagenet-a,in21k,ncm,37.26666641235352,41.4,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/2i13quhv
+th91yx1d,E2-imagenet-a-in21k-randumb-seed0,imagenet-a,in21k,randumb,49.33333587646485,42.2,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/th91yx1d
+5a1val65,E2-imagenet-r-in1k-ncm-seed0,imagenet-r,in1k,ncm,59.3031005859375,62.5,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/5a1val65
+pih4rrhp,E2-imagenet-r-in1k-randumb-seed0,imagenet-r,in1k,randumb,66.68889617919922,66.9,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/pih4rrhp
+2nwh32an,E2-imagenet-r-in21k-ncm-seed0,imagenet-r,in21k,ncm,50.23341369628906,54.8,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/2nwh32an
+k9b69i12,E2-imagenet-r-in21k-randumb-seed0,imagenet-r,in21k,randumb,65.03834533691406,64.9,2,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/k9b69i12

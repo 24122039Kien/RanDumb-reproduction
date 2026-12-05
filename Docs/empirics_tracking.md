@@ -1,6 +1,6 @@
 # Theo dõi các phiên Kaggle phần Empirics
 
-Sổ theo dõi 6 phiên chạy theo bảng ở [empirics_run_guide.md](empirics_run_guide.md) mục 2b. Số liệu trong file được sinh bằng script đọc W&B API công khai (nhóm W&B theo notebook) và `Docs/e1-e8-B/e8b_summary.csv`, không gõ tay.
+Sổ theo dõi các phiên Kaggle: 6 phiên theo bảng ở [empirics_run_guide.md](empirics_run_guide.md) mục 2b, cộng 3 phiên notebook 08 (phiên 7–9). Số liệu trong file được sinh bằng script đọc W&B API công khai (nhóm W&B theo notebook) và `Docs/e1-e8-B/e8b_summary.csv`, không gõ tay.
 
 **Cập nhật lần cuối:** 05/12/2026
 
@@ -14,13 +14,13 @@ Sổ theo dõi 6 phiên chạy theo bảng ở [empirics_run_guide.md](empirics_
 | 4 | Kiên | 05 drift | `SEEDS = [0]` | **Xong** | [randumb-05-empirics](https://www.kaggle.com/code/bokinnguyn/randumb-05-empirics) | 10/10 `finished` | Mốc `none` khớp E8-B (lệch 0,00) |
 | 5 | Huy | 06 biến đổi ảnh | `SEEDS = [1, 2]` | **Xong** | [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06) | 2/2 `finished` (+1 run trùng) | Ảnh sạch khớp E1 seed 1, 2 (lệch 0,00) |
 | 6 | Đăng | 05 drift | `SEEDS = [1, 2]` | **Xong** | [notebook05-dang](https://www.kaggle.com/code/phmhonghing/notebook05-dang) | 20/20 `finished` | Mốc `none` 50.32 / 50.16, gần seed 0 (50.04) |
-| 7 | Kiên | 08 tăng cường dịch/xoay | `SEEDS = [0]`, `AUG_COPIES = 2` | Chưa chạy | | | In độ lệch so với 06 cùng seed ngay sau run |
-| 8 | Đăng | 08 tăng cường dịch/xoay | `SEEDS = [1]`, `AUG_COPIES = 2` | Chưa chạy | | | như trên |
-| 9 | Huy | 08 tăng cường dịch/xoay | `SEEDS = [2]`, `AUG_COPIES = 2` | Chưa chạy | | | như trên |
+| 7 | Kiên | 08 tăng cường dịch/xoay | `SEEDS = [0]`, `AUG_COPIES = 2` | **Xong** | [randumb-notebook8-kien](https://www.kaggle.com/code/bokinnguyn/randumb-notebook8-kien) | 1/1 `finished` ([car4s7in](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/car4s7in)) | Mốc 06 seed 0 khớp repo (52.18) |
+| 8 | Đăng | 08 tăng cường dịch/xoay | `SEEDS = [1]`, `AUG_COPIES = 2` | **Xong** | [notebook8-dang](https://www.kaggle.com/code/phmhonghing/notebook8-dang) | 1/1 `finished` ([j8ndg8kr](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/j8ndg8kr)) | Mốc 06 seed 1 khớp repo (52.52) |
+| 9 | Huy | 08 tăng cường dịch/xoay | `SEEDS = [2]`, `AUG_COPIES = 2` | **Xong** | [notebook8](https://www.kaggle.com/code/phannguyngiahuy/notebook8) | 1/1 `finished` ([a2kkhoav](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/a2kkhoav)) | Mốc 06 seed 2 khớp repo (52.38) |
 
 Notebook 08 thử hướng khắc phục hạn chế 2 (tăng cường dịch ±4 px lặp biên và xoay ±15° khi học), mốc so sánh là kết quả 06 cùng seed đọc từ `Docs/empirics/shift-seed*/shift_runs.csv`. Ước lượng khoảng 30–35 phút mỗi seed trên T4; mọi seed phải dùng cùng `AUG_COPIES`. Gửi về: `shiftaug_runs.csv`, `shiftaug_summary.csv`, `shiftaug_effect.csv`, `run_ids.csv`, JSON và `fig_shiftaug.png`.
 
-Tổng: 61/61 run dùng được, cộng 1 run trùng tên (seed 1 của 06, xem mục 7).
+Tổng: 64/64 run dùng được, cộng 1 run trùng tên (seed 1 của 06, xem mục 7).
 
 ### File output đã tải về repo
 
@@ -34,6 +34,9 @@ Tải từ tab Output của Kaggle (API output công khai), đặt trong `Docs/e
 | [empirics/shift-seed0/](empirics/shift-seed0/) | 3 | `shift_runs.csv`, `shift_summary.csv`, `run_ids.csv`, 1 JSON, `fig_shift.png` | 66/66 giá trị khớp |
 | [empirics/drift-seed12/](empirics/drift-seed12/) | 6 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 20 JSON, `fig_drift.png` | 294/294 giá trị metric khớp |
 | [empirics/drift-seed0/](empirics/drift-seed0/) | 4 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 10 JSON, `fig_drift.png` | 147/147 giá trị metric khớp |
+| [empirics/shiftaug-seed0/](empirics/shiftaug-seed0/) | 7 | `shiftaug_runs.csv`, `shiftaug_summary.csv`, `shiftaug_effect.csv`, `run_ids.csv`, 1 JSON, `fig_shiftaug.png` | 42/42 giá trị khớp |
+| [empirics/shiftaug-seed1/](empirics/shiftaug-seed1/) | 8 | như trên | 42/42 giá trị khớp |
+| [empirics/shiftaug-seed2/](empirics/shiftaug-seed2/) | 9 | như trên | 42/42 giá trị khớp |
 
 Hình trong các thư mục này là hình của từng phiên. Hình gộp cho poster sẽ vẽ lại từ các `*_runs.csv` khi đủ phiên.
 
@@ -373,7 +376,58 @@ Seed: [0, 1, 2]. Mỗi ô: độ chính xác % (trung bình ± độ lệch chu�
 - Mọi kết luận ở mục 6 giữ nguyên với 3 seed. Độ lệch chuẩn của RanDumb nhỏ (tối đa 1.45 điểm, ở xoay 30°), nhỏ hơn nhiều so với khoảng cách giữa hai phương pháp.
 - Dịch lặp biên 8 px: RanDumb giữ 45.0%, NCM trên pixel giữ 73.4%; khoảng cách tuyệt đối co từ 22.14 điểm (ảnh sạch) xuống 1.37 điểm.
 
-## 8. Việc tiếp theo
+## 8. Phiên 7, 8, 9: notebook 08, tăng cường dịch/xoay, CIFAR-10 seed 0, 1, 2
+
+- Run dùng: seed 0 [car4s7in](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/car4s7in), seed 1 [j8ndg8kr](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/j8ndg8kr), seed 2 [a2kkhoav](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/a2kkhoav), nhóm W&B `Emp-shiftaug`. Cả ba `finished`, commit `7dff32f`, `git_dirty = False`, Tesla T4, 78/78 test pass trên Kaggle.
+- Cấu hình: D = 25.000, `AUG_COPIES = 2` (mỗi ảnh học thêm 2 bản xoay U[−15°, 15°] rồi dịch nguyên pixel trong [−4, 4]², lặp biên), tổng 300.000 mẫu mỗi run, học 1750–1860 s.
+- **Kiểm tra:** `shiftaug_runs.csv` của mỗi phiên khớp summary trên W&B 42/42 giá trị (126/126 cho cả ba). Mốc 06 notebook dùng trên Kaggle trùng `Docs/empirics/shift-seed*/shift_runs.csv` trong repo; `shiftaug_effect.csv` khớp phép trừ tính lại từ hai file CSV.
+
+Bảng dưới ghép `shiftaug-seed*/shiftaug_runs.csv` với `shift-seed*/shift_runs.csv` theo seed bằng script. Mỗi ô: trung bình ± độ lệch chuẩn qua 3 seed; "Chênh" là (08 − 06) tính theo từng seed rồi lấy trung bình.
+
+**Dịch (k, k) px, lặp biên**
+
+| Mức | RanDumb 06 | RanDumb + tăng cường | Chênh | NCM pixel + tăng cường | Chênh |
+|---|---|---|---|---|---|
+| 0 | 52.36 ± 0.17 | 51.25 ± 0.17 | -1.11 ± 0.26 | 29.40 ± 0.06 | -0.82 ± 0.06 |
+| 1 | 50.55 ± 0.02 | 49.89 ± 0.21 | -0.66 ± 0.22 | 28.69 ± 0.13 | -1.22 ± 0.13 |
+| 2 | 46.40 ± 0.11 | 46.99 ± 0.37 | +0.60 ± 0.44 | 28.26 ± 0.09 | -0.78 ± 0.09 |
+| 3 | 41.42 ± 0.08 | 42.92 ± 0.28 | +1.50 ± 0.36 | 27.62 ± 0.07 | -0.46 ± 0.07 |
+| 4 | 36.11 ± 0.16 | 38.18 ± 0.23 | +2.07 ± 0.24 | 26.42 ± 0.11 | -0.53 ± 0.11 |
+| 6 | 28.06 ± 0.13 | 30.29 ± 0.15 | +2.23 ± 0.28 | 24.15 ± 0.05 | -0.29 ± 0.05 |
+| 8 | 23.56 ± 0.14 | 24.97 ± 0.12 | +1.41 ± 0.04 | 22.67 ± 0.02 | +0.48 ± 0.02 |
+
+**Dịch (k, k) px, điền đen**
+
+| Mức | RanDumb 06 | RanDumb + tăng cường | Chênh | NCM pixel + tăng cường | Chênh |
+|---|---|---|---|---|---|
+| 0 | 52.36 ± 0.17 | 51.25 ± 0.17 | -1.11 ± 0.26 | 29.40 ± 0.06 | -0.82 ± 0.06 |
+| 1 | 42.57 ± 0.30 | 43.44 ± 0.92 | +0.86 ± 0.74 | 29.81 ± 0.09 | +2.25 ± 0.09 |
+| 2 | 28.92 ± 0.68 | 37.99 ± 0.46 | +9.07 ± 0.24 | 25.20 ± 0.20 | +4.72 ± 0.20 |
+| 3 | 21.23 ± 0.37 | 31.03 ± 1.16 | +9.80 ± 1.16 | 18.67 ± 0.21 | +4.10 ± 0.21 |
+| 4 | 18.10 ± 0.07 | 28.29 ± 0.83 | +10.20 ± 0.76 | 13.91 ± 0.11 | +2.43 ± 0.11 |
+| 6 | 14.02 ± 0.37 | 19.57 ± 0.94 | +5.55 ± 0.59 | 10.73 ± 0.04 | +0.49 ± 0.04 |
+| 8 | 14.42 ± 0.20 | 15.60 ± 0.28 | +1.19 ± 0.32 | 10.38 ± 0.05 | +0.29 ± 0.05 |
+
+**Xoay (độ)**
+
+| Mức | RanDumb 06 | RanDumb + tăng cường | Chênh | NCM pixel + tăng cường | Chênh |
+|---|---|---|---|---|---|
+| 0 | 52.36 ± 0.17 | 51.25 ± 0.17 | -1.11 ± 0.26 | 29.40 ± 0.06 | -0.82 ± 0.06 |
+| 5 | 45.89 ± 0.27 | 50.12 ± 0.40 | +4.22 ± 0.27 | 29.78 ± 0.05 | +0.30 ± 0.05 |
+| 10 | 39.70 ± 0.79 | 49.09 ± 0.13 | +9.39 ± 0.70 | 29.62 ± 0.06 | +2.87 ± 0.06 |
+| 15 | 32.85 ± 0.63 | 47.43 ± 0.27 | +14.58 ± 0.69 | 28.43 ± 0.02 | +4.59 ± 0.02 |
+| 30 | 22.20 ± 1.45 | 39.46 ± 0.68 | +17.26 ± 0.89 | 23.45 ± 0.07 | +5.00 ± 0.07 |
+| 45 | 17.88 ± 0.84 | 29.26 ± 0.57 | +11.38 ± 1.40 | 20.94 ± 0.01 | +4.11 ± 0.01 |
+| 90 | 21.63 ± 0.02 | 22.27 ± 0.08 | +0.64 ± 0.08 | 22.10 ± 0.03 | +0.33 ± 0.03 |
+
+### Nhận xét (3 seed)
+
+- **Xoay:** tăng cường sửa được phần lớn. Xoay 15° từ 32.85 lên 47.43 (+14.58 ± 0.69); ngoài khoảng đã học, xoay 30° vẫn +17.26. Xoay 90° gần như không đổi.
+- **Dịch lặp biên (phép dịch dùng trên poster):** chỉ cải thiện ít, 4 px +2.07 ± 0.24. RanDumb + tăng cường giữ 74.5% độ chính xác ảnh sạch ở 4 px (06: 69.0%). Hạn chế 2 vẫn đứng.
+- **Dịch điền đen:** cải thiện +9 đến +10 điểm ở 2–4 px, dù lúc học chỉ dịch lặp biên. Có thể do ảnh xoay khi học có góc điền đen; chưa kiểm chứng riêng.
+- **Cái giá:** ảnh sạch giảm 1.11 ± 0.26 điểm. NCM trên pixel cũng giảm 0.82 trên ảnh sạch.
+
+## 9. Việc tiếp theo
 
 - [x] Phiên 1 (Đăng): 07 CIFAR-10.
 - [x] Phiên 3 (Huy): 06 seed 0.
@@ -381,3 +435,4 @@ Seed: [0, 1, 2]. Mỗi ô: độ chính xác % (trung bình ± độ lệch chu�
 - [x] Phiên 6 (Đăng): 05 seed 1, 2.
 - [x] Phiên 5 (Huy): 06 seed 1, 2.
 - [x] Vẽ hình gộp từ CSV và chọn 2 hạn chế cho poster (drift, dịch chuyển ảnh). λ × D ghi trong README, mục "Phản biện và Empirics".
+- [x] Phiên 7, 8, 9 (Kiên, Đăng, Huy): 08 seed 0, 1, 2. Poster đã thêm đường "RanDumb + tăng cường" và khung Hướng 2.
