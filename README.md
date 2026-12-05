@@ -62,6 +62,7 @@ Nhóm dự kiến chọn **Core scope** (chưa chốt). Chi tiết từng bướ
 | [notebooks/](notebooks/) | Notebook Kaggle cho từng thực nghiệm |
 | [tests/](tests/) | Kiểm thử bắt buộc trước khi chạy thực nghiệm |
 | [verification/](verification/) | Script kiểm chứng với code gốc, không chứa code gốc |
+| [poster/](poster/) | Poster A2 (pptx), script sinh poster, đối chiếu số với W&B, bản cho Canva và hướng dẫn trình bày seminar |
 | [data/](data/) | Nơi lưu dữ liệu tải về và cache khi chạy; nội dung không được commit |
 
 Trạng thái `src/randumb/`: toàn bộ module đã có trên `main`. Đặc trưng ViT cho E2 nằm ở `vit_features.py`, NCM ở `baselines.py`. Mốc cập nhật xem [Docs/report3.md](Docs/report3.md) và [Docs/report4.md](Docs/report4.md).
