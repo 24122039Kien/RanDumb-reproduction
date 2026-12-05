@@ -144,6 +144,38 @@ Mỗi thực nghiệm có một dòng. Số liệu chi tiết từng run và ph�
 | E2: RanDumb và NCM trên đặc trưng ViT-B/16 (4 dataset × 2 backbone) | [notebooks/02_e2_vit.ipynb](notebooks/02_e2_vit.ipynb) | nhóm `E2`, 16 run, link từng run trong [Docs/report4.md](Docs/report4.md) | RanDumb hơn NCM ở cả 8 cặp, giống bài. RanDumb lệch dưới ±4% so với bài trên CIFAR-100, CUB, ImageNet-R; ImageNet-A cao hơn bài 11-17%, vẫn cao khi chia lại với 4 seed khác (độ lệch chuẩn dưới 0,4 điểm), nên không do may rủi chia. NCM cosine không thu hẹp khoảng chênh của NCM ([report4](Docs/report4.md), mục 7) |
 | E9: So sánh từng tầng với code gốc tác giả (Verification) | [notebooks/09_e9_verification.ipynb](notebooks/09_e9_verification.ipynb) | [icae4r9o](https://forge.coreweave.com/wandb/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/icae4r9o) | Hai pipeline đồng nhất 100% về mặt giải tích (Agreement 100.0%, Cosine sim $W=1.000000$, $S_{\text{oas}}$ max diff $10^{-17}$). Phát hiện 6 điểm sai khác mấu chốt trong code tác giả so với bài báo (xem notebook và [verification/README.md](verification/README.md)). |
 
+<!-- empirics:start -->
+## Phản biện và Empirics
+
+Phần poster. Ba hạn chế được kiểm chứng bằng thí nghiệm riêng (thẻ `lab:empirics`); hai hạn chế rõ nhất lên poster, hạn chế thứ ba ghi ở đây kèm bằng chứng. Mọi số trong mục này được sinh bằng script từ các CSV trong [Docs/empirics/](Docs/empirics/); trạng thái từng phiên Kaggle, kiểm tra với E1/E8-B và ID từng run nằm trong [Docs/empirics_tracking.md](Docs/empirics_tracking.md).
+
+| Hạn chế | Lập luận | Thí nghiệm | W&B | Kết quả | Trên poster |
+|---|---|---|---|---|---|
+| Thống kê tích lũy không biết quên | μ_c và A cộng mọi mẫu với trọng số 1 mãi mãi; khi nhãn một lớp đổi giữa luồng, phần cũ chỉ loãng theo 1/n | [05_empirics_drift.ipynb](notebooks/05_empirics_drift.ipynb): CIFAR-10, D = 5.000, luồng 10 giai đoạn, k cặp lớp đổi nhãn, 3 seed | [nhóm Emp-drift](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/groups/Emp-drift), 30 run | Đổi 5 cặp: RanDumb gốc 50,17 → 27,81 ± 0,86; hệ số quên β = 0,5 giữ 47,45 ± 0,20, đổi lại còn 7,43 trên phân bố ban đầu | Có |
+| RFF trên pixel không bất biến với dịch chuyển | W dày đặc nhân vào vector pixel; kernel exp(−γ‖x − x′‖²) chỉ nhìn khoảng cách từng pixel, không có chia sẻ trọng số hay pooling | [06_empirics_shift.ipynb](notebooks/06_empirics_shift.ipynb): học trên CIFAR-10 sạch (như E1), biến đổi ảnh test, so với NCM trên pixel, 3 seed | [jk3u75x7](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/jk3u75x7), [qf8vbgw5](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qf8vbgw5), [zt3o823e](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/zt3o823e) | Dịch 4 px (lặp biên): RanDumb giữ 69,0%, NCM giữ 89,2%; khoảng cách 22,1 → 1,4 điểm khi dịch 8 px | Có |
+| λ cố định tương tác với D | Phương sai mỗi chiều RFF tỉ lệ 1/D, nên cùng một λ là điều chuẩn mạnh dần khi D tăng | [07_empirics_lambda_d.ipynb](notebooks/07_empirics_lambda_d.ipynb): CIFAR-10/100, D từ 1.000 đến 25.000, λ cố định so với λ = α·trace(S)/D (α chỉnh tại D = 5.000), seed 0 | [nhóm Emp-lambdaD](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/groups/Emp-lambdaD), 28 run | Ở D = 25.000, λ tương đối hơn λ cố định 2,18 (CIFAR-10) và 1,32 (CIFAR-100) | Không, chi tiết bên dưới |
+
+### Hạn chế 3: λ cố định và số chiều D
+
+Chênh lệch độ chính xác (điểm %) của λ tương đối so với λ cố định theo D, seed 0. Ở D = 5.000 hai cách trùng nhau do cách hiệu chỉnh α:
+
+| D | CIFAR-10 | CIFAR-100 |
+|---|---|---|
+| 1.000 | -0,63 | -0,21 |
+| 2.000 | -0,69 | -0,02 |
+| 5.000 | +0,00 | +0,00 |
+| 10.000 | +0,69 | +0,44 |
+| 15.000 | +1,30 | +0,43 |
+| 20.000 | +2,53 | +1,19 |
+| 25.000 | +2,18 | +1,32 |
+
+- Khoảng cách tăng theo D trên cả hai dataset (không đều ở điểm cuối), khớp lập luận phương sai ∝ 1/D. Ở D nhỏ, λ tương đối lại kém hơn một chút vì α chỉnh tại D = 5.000 cho λ lớn hơn λ của bài. Cả hai cách đều đạt đỉnh ở D = 20.000 rồi giảm nhẹ ở D = 25.000, nên không kết luận "chỉ λ cố định bão hòa".
+- Chi phí đo trên T4 (độ dốc log-log từ D = 5.000 đến 25.000, CIFAR-10 / CIFAR-100): thời gian giải 2,64 / 2,65 (cận lý thuyết 3), VRAM đỉnh 1,86 / 1,85 (cận lý thuyết 2).
+- Mới có 1 seed; hướng tiếp theo là thêm seed và chọn λ theo trace(S)/D thay vì một hằng số theo dataset.
+
+Bảng số chi tiết của cả ba thí nghiệm và các kiểm tra code (khớp E1, E8-B) nằm trong [Docs/empirics_tracking.md](Docs/empirics_tracking.md).
+<!-- empirics:end -->
+
 ## Tính toàn vẹn học thuật
 
 Phần cốt lõi của phương pháp được nhóm tự cài từ mô tả trong bài. Code của tác giả chỉ dùng để kiểm chứng và so sánh, không được chép vào repo. Mọi thư viện và phần tái sử dụng sẽ được liệt kê và trích dẫn tại đây.

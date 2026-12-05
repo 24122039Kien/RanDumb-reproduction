@@ -12,10 +12,15 @@ Sổ theo dõi 6 phiên chạy theo bảng ở [empirics_run_guide.md](empirics_
 | 2 | Kiên | 07 λ × D | `DATASETS = ["cifar100"]` | **Xong** | [07-empircs](https://www.kaggle.com/code/bokinnguyn/07-empircs) | 14/14 `finished` | Khớp E8-B 4/4 (lệch 0,00) |
 | 3 | Huy | 06 biến đổi ảnh | `SEEDS = [0]` | **Xong** | [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06) | 1/1 `finished` | Ảnh sạch khớp E1 seed 0 (lệch 0,00) |
 | 4 | Kiên | 05 drift | `SEEDS = [0]` | **Xong** | [randumb-05-empirics](https://www.kaggle.com/code/bokinnguyn/randumb-05-empirics) | 10/10 `finished` | Mốc `none` khớp E8-B (lệch 0,00) |
-| 5 | Huy | 06 biến đổi ảnh | `SEEDS = [1, 2]` | Chưa chạy | | 0/2 | |
+| 5 | Huy | 06 biến đổi ảnh | `SEEDS = [1, 2]` | **Xong** | [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06) | 2/2 `finished` (+1 run trùng) | Ảnh sạch khớp E1 seed 1, 2 (lệch 0,00) |
 | 6 | Đăng | 05 drift | `SEEDS = [1, 2]` | **Xong** | [notebook05-dang](https://www.kaggle.com/code/phmhonghing/notebook05-dang) | 20/20 `finished` | Mốc `none` 50.32 / 50.16, gần seed 0 (50.04) |
+| 7 | Kiên | 08 tăng cường dịch/xoay | `SEEDS = [0]`, `AUG_COPIES = 2` | Chưa chạy | | | In độ lệch so với 06 cùng seed ngay sau run |
+| 8 | Đăng | 08 tăng cường dịch/xoay | `SEEDS = [1]`, `AUG_COPIES = 2` | Chưa chạy | | | như trên |
+| 9 | Huy | 08 tăng cường dịch/xoay | `SEEDS = [2]`, `AUG_COPIES = 2` | Chưa chạy | | | như trên |
 
-Tổng: 59/61 run.
+Notebook 08 thử hướng khắc phục hạn chế 2 (tăng cường dịch ±4 px lặp biên và xoay ±15° khi học), mốc so sánh là kết quả 06 cùng seed đọc từ `Docs/empirics/shift-seed*/shift_runs.csv`. Ước lượng khoảng 30–35 phút mỗi seed trên T4; mọi seed phải dùng cùng `AUG_COPIES`. Gửi về: `shiftaug_runs.csv`, `shiftaug_summary.csv`, `shiftaug_effect.csv`, `run_ids.csv`, JSON và `fig_shiftaug.png`.
+
+Tổng: 61/61 run dùng được, cộng 1 run trùng tên (seed 1 của 06, xem mục 7).
 
 ### File output đã tải về repo
 
@@ -25,6 +30,7 @@ Tải từ tab Output của Kaggle (API output công khai), đặt trong `Docs/e
 |---|---|---|---|
 | [empirics/lambda-d-cifar10/](empirics/lambda-d-cifar10/) | 1 | `lambda_d_runs.csv`, `lambda_d_gap.csv`, `run_ids.csv`, 14 JSON, `fig_lambda_d.png` | 14/14 dòng khớp `final_accuracy` |
 | [empirics/lambda-d-cifar100/](empirics/lambda-d-cifar100/) | 2 | `lambda_d_runs.csv`, `lambda_d_gap.csv`, `run_ids.csv`, 14 JSON, `fig_lambda_d.png` | 14/14 dòng khớp `final_accuracy` |
+| [empirics/shift-seed12/](empirics/shift-seed12/) | 5 | `shift_runs.csv`, `shift_summary.csv`, `run_ids.csv`, 2 JSON, `fig_shift.png` | 132/132 giá trị khớp |
 | [empirics/shift-seed0/](empirics/shift-seed0/) | 3 | `shift_runs.csv`, `shift_summary.csv`, `run_ids.csv`, 1 JSON, `fig_shift.png` | 66/66 giá trị khớp |
 | [empirics/drift-seed12/](empirics/drift-seed12/) | 6 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 20 JSON, `fig_drift.png` | 294/294 giá trị metric khớp |
 | [empirics/drift-seed0/](empirics/drift-seed0/) | 4 | `drift_runs.csv`, `drift_summary.csv`, `run_ids.csv`, 10 JSON, `fig_drift.png` | 147/147 giá trị metric khớp |
@@ -291,11 +297,87 @@ Seed: [0]. Mỗi ô: độ chính xác % (giữ lại % so với ảnh sạch c�
 - **Nhân hệ số ≤ 1 không đổi độ chính xác** (100.2%, 100.1%), đúng như dự đoán vì chuẩn hóa L2 khử phép nhân. Chỉ giảm khi hệ số > 1, do pixel bị cắt ở 1. Đây là kiểm tra tính chất của chuẩn hóa, không phải hạn chế.
 - **Cộng độ sáng làm RanDumb giảm nhiều hơn NCM**, nhất là chiều sáng lên (+0.3: 71.6% so với 91.1%), vì phép cộng không bị chuẩn hóa L2 khử.
 
-## 7. Việc tiếp theo
+## 7. Phiên 5: notebook 06, seed 1, 2 và tổng hợp 3 seed
+
+- Run dùng: seed 1 [qf8vbgw5](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qf8vbgw5), seed 2 [zt3o823e](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/zt3o823e), đều `finished`, commit `24853a2`, `git_dirty = False`, Tesla T4.
+- Kaggle: cùng notebook [randumb-reproduction-notebook06](https://www.kaggle.com/code/phannguyngiahuy/randumb-reproduction-notebook06), phiên bản chạy seed 1, 2.
+- **Run trùng tên:** seed 1 được log hai lần, [gk20g6c8](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/gk20g6c8) (05/12 09:54 giờ VN) và [qf8vbgw5](https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/qf8vbgw5) (10:17). Hai run có 67/67 metric giống hệt nhau (lệch 0). Theo hướng dẫn, dùng run mới nhất `qf8vbgw5` (cũng là run trong `run_ids.csv` của Kaggle); `gk20g6c8` để nguyên, không xóa.
+- `shift_runs.csv` của phiên khớp W&B 132/132 giá trị.
+- **Kiểm tra code:** log Kaggle in `ảnh sạch 52.52% (E1 52.52, ffpn5wnz, lệch +0.00)` và `ảnh sạch 52.38% (E1 52.38, qq04qkbw, lệch +0.00)`. Trung bình ảnh sạch 3 seed là 52.36 ± 0.17, đúng bằng E1 CIFAR-10.
+- NCM trên pixel có độ lệch chuẩn 0 vì không có thành phần ngẫu nhiên (không RFF, dùng toàn bộ tập huấn luyện).
+
+Bảng dưới gộp `shift-seed0/shift_runs.csv` và `shift-seed12/shift_runs.csv` bằng script.
+
+Seed: [0, 1, 2]. Mỗi ô: độ chính xác % (trung bình ± độ lệch chuẩn qua seed khi có nhiều seed; giữ lại % so với ảnh sạch cùng phương pháp).
+
+**Dịch (k, k) px, điền đen**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.36 ± 0.17 (100.0%) | 30.22 ± 0.00 (100.0%) |
+| 1 | 42.57 ± 0.30 (81.3%) | 27.56 ± 0.00 (91.2%) |
+| 2 | 28.92 ± 0.68 (55.2%) | 20.48 ± 0.00 (67.8%) |
+| 3 | 21.23 ± 0.37 (40.5%) | 14.57 ± 0.00 (48.2%) |
+| 4 | 18.10 ± 0.07 (34.6%) | 11.48 ± 0.00 (38.0%) |
+| 6 | 14.02 ± 0.37 (26.8%) | 10.24 ± 0.00 (33.9%) |
+| 8 | 14.42 ± 0.20 (27.5%) | 10.09 ± 0.00 (33.4%) |
+
+**Dịch (k, k) px, lặp biên**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.36 ± 0.17 (100.0%) | 30.22 ± 0.00 (100.0%) |
+| 1 | 50.55 ± 0.02 (96.6%) | 29.91 ± 0.00 (99.0%) |
+| 2 | 46.40 ± 0.11 (88.6%) | 29.04 ± 0.00 (96.1%) |
+| 3 | 41.42 ± 0.08 (79.1%) | 28.08 ± 0.00 (92.9%) |
+| 4 | 36.11 ± 0.16 (69.0%) | 26.95 ± 0.00 (89.2%) |
+| 6 | 28.06 ± 0.13 (53.6%) | 24.44 ± 0.00 (80.9%) |
+| 8 | 23.56 ± 0.14 (45.0%) | 22.19 ± 0.00 (73.4%) |
+
+**Xoay (độ)**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0 | 52.36 ± 0.17 (100.0%) | 30.22 ± 0.00 (100.0%) |
+| 5 | 45.89 ± 0.27 (87.7%) | 29.48 ± 0.00 (97.6%) |
+| 10 | 39.70 ± 0.79 (75.8%) | 26.75 ± 0.00 (88.5%) |
+| 15 | 32.85 ± 0.63 (62.7%) | 23.84 ± 0.00 (78.9%) |
+| 30 | 22.20 ± 1.45 (42.4%) | 18.45 ± 0.00 (61.1%) |
+| 45 | 17.88 ± 0.84 (34.2%) | 16.83 ± 0.00 (55.7%) |
+| 90 | 21.63 ± 0.02 (41.3%) | 21.77 ± 0.00 (72.0%) |
+
+**Cộng độ sáng (thang 0–1)**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| -0.3 | 46.48 ± 0.19 (88.8%) | 28.09 ± 0.00 (93.0%) |
+| -0.2 | 50.89 ± 0.34 (97.2%) | 29.21 ± 0.00 (96.7%) |
+| -0.1 | 52.91 ± 0.18 (101.1%) | 29.89 ± 0.00 (98.9%) |
+| 0 | 52.36 ± 0.17 (100.0%) | 30.22 ± 0.00 (100.0%) |
+| 0.1 | 49.47 ± 0.16 (94.5%) | 30.38 ± 0.00 (100.5%) |
+| 0.2 | 44.05 ± 0.17 (84.1%) | 29.86 ± 0.00 (98.8%) |
+| 0.3 | 37.35 ± 0.10 (71.3%) | 27.52 ± 0.00 (91.1%) |
+
+**Nhân hệ số**
+
+| Mức | RanDumb | NCM trên pixel |
+|---|---|---|
+| 0.5 | 52.35 ± 0.06 (100.0%) | 30.19 ± 0.00 (99.9%) |
+| 0.75 | 52.36 ± 0.12 (100.0%) | 30.24 ± 0.00 (100.1%) |
+| 1 | 52.36 ± 0.17 (100.0%) | 30.22 ± 0.00 (100.0%) |
+| 1.25 | 51.53 ± 0.16 (98.4%) | 30.58 ± 0.00 (101.2%) |
+| 1.5 | 49.24 ± 0.10 (94.0%) | 30.89 ± 0.00 (102.2%) |
+
+### Nhận xét (3 seed)
+
+- Mọi kết luận ở mục 6 giữ nguyên với 3 seed. Độ lệch chuẩn của RanDumb nhỏ (tối đa 1.45 điểm, ở xoay 30°), nhỏ hơn nhiều so với khoảng cách giữa hai phương pháp.
+- Dịch lặp biên 8 px: RanDumb giữ 45.0%, NCM trên pixel giữ 73.4%; khoảng cách tuyệt đối co từ 22.14 điểm (ảnh sạch) xuống 1.37 điểm.
+
+## 8. Việc tiếp theo
 
 - [x] Phiên 1 (Đăng): 07 CIFAR-10.
 - [x] Phiên 3 (Huy): 06 seed 0.
 - [x] Phiên 4 (Kiên): 05 seed 0.
 - [x] Phiên 6 (Đăng): 05 seed 1, 2.
-- [ ] Phiên 5 (Huy): 06 seed 1, 2. Ảnh sạch phải khớp E1 seed 1, 2 (52.52 và 52.38, lấy từ `Docs/e1-e8-B/e1_summary.csv`); notebook tự in dòng kiểm tra.
-- [ ] 07 đã đủ cả hai dataset: vẽ hình gộp từ W&B/CSV, chọn 2 hạn chế cho poster.
+- [x] Phiên 5 (Huy): 06 seed 1, 2.
+- [x] Vẽ hình gộp từ CSV và chọn 2 hạn chế cho poster (drift, dịch chuyển ảnh). λ × D ghi trong README, mục "Phản biện và Empirics".
