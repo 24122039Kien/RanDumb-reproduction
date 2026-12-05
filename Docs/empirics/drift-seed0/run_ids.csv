@@ -1,0 +1,11 @@
+name,run_id,wandb_url
+Emp-drift-cifar10-none-seed0,eet90gou,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/eet90gou
+Emp-drift-cifar10-concept1-seed0,rihcbxuc,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/rihcbxuc
+Emp-drift-cifar10-concept2-seed0,gwdl0igk,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/gwdl0igk
+Emp-drift-cifar10-concept3-seed0,9qd0qyzo,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/9qd0qyzo
+Emp-drift-cifar10-concept4-seed0,q24z82ho,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/q24z82ho
+Emp-drift-cifar10-concept5-seed0,izpdataw,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/izpdataw
+Emp-drift-cifar10-covariate30-seed0,oykvajg4,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/oykvajg4
+Emp-drift-cifar10-covariate60-seed0,majyjoar,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/majyjoar
+Emp-drift-cifar10-covariate90-seed0,cgya0jnz,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/cgya0jnz
+Emp-drift-cifar10-covariate180-seed0,aakdxs4x,https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/aakdxs4x

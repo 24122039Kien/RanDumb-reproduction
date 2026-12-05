@@ -1,0 +1,33 @@
+{
+  "name": "Emp-lamD-cifar10-D2000-relative-seed0",
+  "config": {
+    "dataset": "cifar10",
+    "seed": 0,
+    "dim": 2000,
+    "norm": "l2",
+    "gamma": 1.0,
+    "shrink": "oas",
+    "lam_paper": 1e-05,
+    "calib_dim": 5000,
+    "flip": true,
+    "dtype": "float64",
+    "n_train": 50000,
+    "n_eval": 10000,
+    "batch_size": 512,
+    "lam_mode": "relative"
+  },
+  "final_accuracy": 47.36000061035156,
+  "lambda_effective": 2.50681665236599e-05,
+  "alpha": 0.17442711758381677,
+  "mean_variance": 0.00014371714026412203,
+  "lambda_over_mean_variance": 0.17442711758381677,
+  "rho": 0.0003757575974193268,
+  "time_features_s": 7.138143356000171,
+  "time_stats_s": 3.9478836469998555,
+  "time_accumulate_s": 11.086027003000027,
+  "time_oas_s": 0.0018981890000304702,
+  "time_solve_s": 0.060054903000036575,
+  "peak_vram_gb": 0.1259145736694336,
+  "cov_gib": 0.029802322387695312,
+  "wandb_url": "https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/8c6w36i6"
+}

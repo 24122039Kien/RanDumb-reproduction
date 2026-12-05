@@ -1,0 +1,38 @@
+{
+  "name": "Emp-drift-cifar10-covariate90-seed0",
+  "config": {
+    "dataset": "cifar10",
+    "seed": 0,
+    "drift": "covariate",
+    "level": 90,
+    "stages": 10,
+    "betas": [
+      0.5,
+      0.8
+    ],
+    "dim": 5000,
+    "norm": "l2",
+    "gamma": 1.0,
+    "lam": 1e-05,
+    "shrink": "oas",
+    "flip": true,
+    "dtype": "float64",
+    "n_train": 50000,
+    "n_eval": 10000,
+    "batch_size": 512
+  },
+  "time_stream_s": 82.568104318,
+  "cumulative/n_effective": 100000.0,
+  "cumulative/acc_final": 36.90999984741211,
+  "cumulative/acc_old": 42.77000045776367,
+  "cumulative/rho": 0.0004234595831401407,
+  "decay0.5/n_effective": 29941.463414634145,
+  "decay0.5/acc_final": 41.26000213623047,
+  "decay0.5/acc_old": 22.630001068115234,
+  "decay0.5/rho": 0.001258126594033095,
+  "decay0.8/n_effective": 72546.68282936484,
+  "decay0.8/acc_final": 40.16999816894531,
+  "decay0.8/acc_old": 36.38999938964844,
+  "decay0.8/rho": 0.0005533073997959272,
+  "wandb_url": "https://wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/randumb-reproduction-24TNT/runs/cgya0jnz"
+}
