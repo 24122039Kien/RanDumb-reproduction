@@ -1,8 +1,8 @@
 # Hướng dẫn trình bày poster RanDumb ở seminar
 
-Nhóm 24TNT: Kiên (24122039), Đăng (24122030), Huy (24122035).
+Môn Nhập môn Học máy (CSC14005). Nhóm 24TNT: Kiên (24122039), Đăng (24122030), Huy (24122035).
 Poster: `RanDumb_poster_24TNT.pptx`, khổ A2 dọc, một slide.
-Bản xem trước: `RanDumb_poster_24TNT_preview.png`. Bản cho Canva: `RanDumb_poster_24TNT_canva.pptx` (xem mục 7).
+Bản xem trước: `RanDumb_poster_24TNT_preview.png`. Chỉ mở và sửa bằng Microsoft PowerPoint (xem mục 7).
 
 Mọi số trong file này lấy từ chính poster. Poster đã được `verify_poster.py` đối chiếu với W&B và paper gốc, đạt 58/58 mục, ngày 05/12/2026. Nếu sửa số trên poster, chạy lại script (xem mục 7) trước khi in.
 
@@ -12,7 +12,7 @@ Mọi số trong file này lấy từ chính poster. Poster đã được `verif
 
 Thuộc một câu này, ai hỏi "poster nói gì?" thì trả lời bằng nó:
 
-> Tụi em tự cài lại RanDumb và kiểm chứng ba điểm mạnh của nó: không học representation mà vẫn thắng representation học online, học one pass mà chính xác như batch, và dùng được ngay trên pretrained model. Rồi tụi em chỉ ra hai giới hạn: running statistics **không biết quên** khi label đổi giữa stream, và RFF trên pixel **không có translation invariance**, dịch ảnh 4 px là mất khoảng 1/3 accuracy.
+> Tụi em tự cài lại RanDumb và kiểm chứng ba điểm mạnh của nó: không học representation mà vẫn thắng representation học online, học one pass mà chính xác như batch, và dùng được ngay trên pretrained model. Rồi tụi em chỉ ra hai giới hạn: running statistics **không có cơ chế quên** khi label đổi giữa stream, và RFF trên pixel **không có translation invariance**, dịch ảnh 4 px là mất khoảng 1/3 accuracy.
 
 Bố cục poster đi theo đúng câu đó, từ trên xuống: **Phương pháp → Điểm mạnh → Hạn chế 1 → Hạn chế 2**. Đúng yêu cầu của đề: poster là phần critique (ít nhất 3 điểm mạnh, 2 hạn chế, 2 hướng phát triển gắn với hạn chế) cộng empirics. Phần tái lập chi tiết nằm trong slide deck.
 
@@ -64,7 +64,7 @@ Ba điểm mạnh chọn theo **tính mới** và **tính hữu ích** của bà
 
 - **Điểm mạnh 1, không học vẫn thắng học online (tính mới)** (Đăng):
   - Lập luận: VAE-GC và RanDumb dùng cùng một kiểu classifier Gaussian. Bài nói rõ chúng chỉ khác nhau ở representation: VAE-GC học representation online, RanDumb dùng RFF ngẫu nhiên. RanDumb cao hơn, nên representation học online của các phương pháp hiện có chưa hiệu quả. Đây là phát hiện chính của bài.
-  - Bằng chứng: bảng bên trái. Cột VAE-GC và RanDumb "Bài báo" là số trong Bảng 1 của bài; cột "Nhóm, 3 seed" là E1 của nhóm. Số của nhóm vẫn hơn VAE-GC ở cả 4 dataset, từ +3,74 (miniImageNet) đến +14,42 (MNIST).
+  - Bằng chứng: bảng bên trái. Cột VAE-GC và RanDumb "Bài báo" là số trong Bảng 1 của bài; cột "Nhóm, 3 seed" là E1 của nhóm. Cột cuối "Nhóm − VAE-GC" là RanDumb của nhóm trừ VAE-GC của bài: vẫn dương ở cả 4 dataset, từ +3,74 (miniImageNet) đến +14,42 (MNIST).
   - Vì sao số nhóm thấp hơn RanDumb của bài (dòng chú thích): paper ghi γ = 1, nhưng code gốc dùng z-score với γ = `scale`. Chạy đúng config code gốc thì được 55,56 và 28,62, gần như trùng bài (E8-A). Std giữa 3 seed không quá 0,18.
 - **Điểm mạnh 2, one pass mà chính xác như batch (tính hữu ích)** (Kiên):
   - Lập luận: μ_c và A chỉ là tổng theo từng mẫu nên thứ tự không quan trọng; một lượt qua stream cho đúng nghiệm học batch (chỉ vào công thức). Không cần replay buffer, bộ nhớ không tăng theo stream.
@@ -75,7 +75,7 @@ Ba điểm mạnh chọn theo **tính mới** và **tính hữu ích** của bà
   - Bằng chứng: bảng E2, features của ViT-B/16 pretrained. RanDumb thắng NCM cả 8 cặp, hơn 2,7 đến 14,8 điểm, giống kết luận của bài.
 - Câu nối sang phần sau: *"Chính Điểm mạnh 2, mọi mẫu cùng trọng số, lại thành điểm yếu khi dữ liệu đổi. Đó là Hạn chế 1."*
 
-**③ Hạn chế 1: không biết quên (Kiên, khoảng 1,5 phút)**
+**③ Hạn chế 1: không có cơ chế quên (Kiên, khoảng 1,5 phút)**
 
 - Chỉ dải 5 ảnh mèo. Stream có 10 stage. Ở stage k, ảnh của một cặp class bị swap mang label của class kia với xác suất k/9. Đến stage cuối thì 100% ảnh mèo mang label "chó", và ngược lại.
 - Đây là **concept drift**: ảnh không đổi, chỉ có label đổi.
@@ -119,7 +119,7 @@ Run W&B nằm ở `wandb.ai/24122039kiki-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/ra
 | 100% | E9, prediction trùng code tác giả, dữ liệu tổng hợp D = 500 (không có trên poster, chỉ dùng khi bị hỏi) | icae4r9o |
 | ≤ 0,18 | Std lớn nhất giữa 3 seed của E1 (Điểm mạnh 1) | Nhóm W&B `E1` |
 | 84,0 / 42,7 / 19,7 / 12,1 | VAE-GC trong Bảng 1 của bài (MNIST / CIFAR-10 / CIFAR-100 / miniImageNet) | `Randumbofficial.pdf` |
-| +14,42 / +9,66 / +6,35 / +3,74 | RanDumb của nhóm hơn VAE-GC | E1 trừ VAE-GC |
+| +14,42 / +9,66 / +6,35 / +3,74 | Cột "Nhóm − VAE-GC": RanDumb của nhóm trừ VAE-GC của bài | E1 trừ VAE-GC |
 | 0,00 | Streaming so với batch, CIFAR-10, D = 5.000 | eet90gou, fko9ubv1 |
 | 50,2 → 27,8 | Hạn chế 1, RanDumb gốc, 0 → 5 cặp swap, theo label mới | Nhóm `Emp-drift`, 30 run |
 | 47,4 / 46,5 | Decay β = 0,5 / β = 0,8 khi swap 5 cặp, theo label mới | như trên |
@@ -177,7 +177,7 @@ Mang theo laptop, mở sẵn W&B project và README. Khi bị hỏi "số này �
   - Câu chốt: *"RanDumb không quên cái cần nhớ, đó là điểm mạnh; nhưng cũng không quên được cái cần quên, đó là Hạn chế 1."*
 
 - **"Label swap có thực tế không?"**
-  Kịch bản này **cố ý cực đoan**, để tách riêng cơ chế "không biết quên". Ngoài thực tế, label có thể đổi nghĩa theo thời gian, ví dụ sở thích người dùng hay định nghĩa class thay đổi.
+  Kịch bản này **cố ý cực đoan**, để tách riêng việc không có cơ chế quên. Ngoài thực tế, label có thể đổi nghĩa theo thời gian, ví dụ sở thích người dùng hay định nghĩa class thay đổi.
   Notebook 05 cũng chạy covariate drift (xoay ảnh tăng dần), không đưa lên poster. Kết quả nằm trong nhóm W&B `Emp-drift`; mở xem trước khi trích số.
 
 - **"Swap cặp nào?"**
@@ -221,6 +221,12 @@ Mang theo laptop, mở sẵn W&B project và README. Khi bị hỏi "số này �
 - **"VAE-GC là gì, nhóm có chạy lại không?"**
   VAE-GC là phương pháp online continual learning học representation bằng VAE, rồi phân loại bằng classifier Gaussian. Bài so nó với RanDumb vì hai bên chỉ khác ở representation. Nhóm **không chạy lại** VAE-GC; số 84,0 / 42,7 / 19,7 / 12,1 lấy từ Bảng 1 của bài, poster có ghi rõ. Phần nhóm tự chạy là cột RanDumb (E1).
 
+- **"Cột Nhóm − VAE-GC tính thế nào, sao không lấy số RanDumb của bài?"**
+  Lấy trung bình 3 seed E1 của nhóm trừ số VAE-GC trong Bảng 1 của bài. Cố ý dùng số của nhóm vì nó **thấp hơn** số của bài ở CIFAR (do config, xem câu "Sao CIFAR thấp hơn bài 3 điểm?"). Dù lấy số thấp hơn, RanDumb vẫn hơn VAE-GC ở cả 4 dataset, nên kết luận không phụ thuộc vào việc tái lập có khớp tuyệt đối hay không.
+
+- **"Điểm mạnh 3 ghi không fine-tune, không prompt. Có so với các phương pháp fine-tune hay prompt-tuning không?"**
+  Câu đó chỉ tả cách RanDumb chạy: features của ViT-B/16 pretrained giữ cố định, RanDumb chỉ cộng dồn μ_c và A, không cập nhật weight của ViT và không học prompt. Bảng E2 trên poster là phần nhóm chạy lại, so RanDumb với NCM trên **cùng features**, cùng one pass. Phần so với fine-tune và prompt-tuning (L2P, DualPrompt, CODA-Prompt, ...) là **Bảng 7 của bài**, nhóm không chạy lại. Nếu được hỏi, nói rõ là số của bài, không phải của nhóm.
+
 - **"Hướng phát triển là gì, đã làm chưa?"**
   Hướng phát triển là đề xuất cho bước tiếp theo, gắn với từng hạn chế, đúng yêu cầu của đề. Nhóm chưa làm. Cả hai đều kiểm chứng được bằng chính thí nghiệm trên poster: decay theo class kiểm bằng hình 1a và 1b; RFF trên features kiểm bằng hình 2a.
 
@@ -253,7 +259,7 @@ Mang theo laptop, mở sẵn W&B project và README. Khi bị hỏi "số này �
 Mọi phần tử đều sửa được trực tiếp trong PowerPoint:
 
 - **Chữ:** mọi khung chữ là text box hoặc shape thường. Font Calibri.
-- **Công thức:** là Office Math gốc (16 khung có công thức). Bấm đúp để sửa. Chỉ PowerPoint đọc được; LibreOffice và Canva không đọc được (xem phần Canva bên dưới).
+- **Công thức:** là Office Math gốc (16 khung có công thức). Bấm đúp để sửa. Chỉ Microsoft PowerPoint đọc được; Canva, WPS và LibreOffice làm hỏng công thức (xem phần In và nộp bên dưới).
 - **Bảng E1 và E2:** là bảng PowerPoint thật, sửa từng ô được.
 - **4 biểu đồ:** là chart gốc. Chuột phải, chọn **Edit Data** để mở bảng tính nhúng. Error bar là custom error bar.
 - **Sơ đồ phương pháp:** mọi khối, mũi tên (connector) và cung skip connection là shape gốc. Khối layer deep network gom trong nhóm "Deep network (ResNet)"; chữ trong layer là chữ dọc, sửa trực tiếp được.
@@ -277,19 +283,12 @@ Xuất ảnh xem trước bằng PowerPoint (PowerShell):
 ```
 Phải truyền đường dẫn đầy đủ. Chạy không có tham số sẽ báo lỗi.
 
-### Dùng Canva
+### In và nộp
 
-Canva **không hỗ trợ Office Math**, nên khi nhập file pptx gốc, các công thức bị lỗi. Có hai cách:
+Nhóm chỉ mở và sửa poster bằng **Microsoft PowerPoint** (bản Desktop). Canva, WPS và LibreOffice không hỗ trợ Office Math nên làm mất công thức, Canva còn có thể đổi khổ giấy. Không mở rồi lưu lại file bằng các phần mềm này.
 
-1. **Khuyên dùng: không qua Canva để in.** Mở `RanDumb_poster_24TNT.pptx` bằng PowerPoint, chọn File → Export → PDF. Công thức giữ nguyên dạng vector, in A2 sắc nét.
-2. **Nếu cần chỉnh trên Canva:** nhập file `RanDumb_poster_24TNT_canva.pptx`. Trong bản này, 16 khung có công thức đã được thay bằng ảnh PNG 300 dpi, cắt từ chính bản render của PowerPoint, đặt đúng vị trí cũ. Mọi phần khác (chữ, bảng, biểu đồ, sơ đồ) vẫn sửa được trên Canva.
-   - Chữ nằm trong 16 khung đó không sửa được trên Canva. Muốn sửa thì sửa trong bản PowerPoint (hoặc `build_poster.py`), rồi tạo lại bản Canva:
-     ```
-     .\render.ps1 -pptx "$PWD\RanDumb_poster_24TNT.pptx" -png "$PWD\render_300dpi.png" -w 4961 -h 7016
-     python -I make_canva.py RanDumb_poster_24TNT.pptx render_300dpi.png RanDumb_poster_24TNT_canva.pptx
-     ```
-   - Ảnh công thức nằm sẵn trên nền của khung. Đừng kéo chúng sang khung có màu nền khác.
-   - Sau khi nhập vào Canva, kiểm tra lại biểu đồ, bảng và link: Canva có thể đổi font hoặc chuyển biểu đồ thành dạng khác.
+- **Nộp Moodle:** nộp thẳng file `RanDumb_poster_24TNT.pptx` (đổi tên bản sao theo quy định nếu có).
+- **In:** trong PowerPoint chọn File → Export → PDF. Công thức giữ nguyên dạng vector, in A2 sắc nét.
 
 ---
 
@@ -299,5 +298,7 @@ Canva **không hỗ trợ Office Math**, nên khi nhập file pptx gốc, các c
 - [ ] Ba người đều nói trôi chảy bản 30 giây, và mỗi người nói được phần của mình trong khoảng 2 phút.
 - [ ] Laptop mở sẵn: W&B project, GitHub repo, README mục "Phản biện và Empirics", và file pptx.
 - [ ] Mỗi người đọc lại mục 5 và 6, nhất là câu "không quên là tốt chứ?" (stability–plasticity), E9 (dữ liệu tổng hợp), NCM 89% và decay.
-- [ ] Nộp poster lên **Moodle** dưới dạng **một file pptx** (yêu cầu của đề), nên nộp bản PowerPoint gốc vì công thức trong đó vẫn sửa được.
+- [ ] Nộp poster lên **Moodle** dưới dạng **một file pptx** (yêu cầu của đề), nộp bản PowerPoint gốc.
+- [ ] Đọc thông báo nộp trên Moodle và **đổi tên file** đúng quy định (đợt nộp slide dùng dạng `ID.pptx`). Đổi tên một bản sao, không đổi tên file trong repo.
+- [ ] Mở file lần cuối bằng PowerPoint, kiểm tra khổ A2 dọc (42 × 59,4 cm) và công thức còn nguyên.
 - [ ] Chạy lại `verify_poster.py` lần cuối nếu đã sửa poster sau ngày 05/12/2026.
