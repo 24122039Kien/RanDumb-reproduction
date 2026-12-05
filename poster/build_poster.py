@@ -1,4 +1,4 @@
-"""Dựng poster A2 dọc (một slide pptx) cho phần tái lập + phản biện RanDumb.
+﻿"""Dựng poster A2 dọc (một slide pptx) cho phần tái lập + phản biện RanDumb.
 
 Mọi chữ trên poster sửa được trong PowerPoint:
 - chữ nằm trong khung chữ thường;
@@ -743,13 +743,13 @@ def build():
     ye = y + 1.98  # hàng bằng chứng
     # (1) random vs learned: VAE-GC (bài) và RanDumb (bài, nhóm)
     dss = ["mnist", "cifar10", "cifar100", "mini-imagenet"]
-    rows = [["Dataset", "Bài báo", "", "Nhóm, 3 seed", "Hơn"], ["", "VAE-GC", "RanDumb", "RanDumb", "VAE-GC"]]
+    rows = [["Dataset", "Bài báo", "", "Nhóm, 3 seed", "Nhóm −"], ["", "VAE-GC", "RanDumb", "RanDumb", "VAE-GC"]]
     for ds in dss:
         r = e1.loc[ds]
         rows.append([names[ds], vn(vae[ds]), vn(r["paper"]),
                      (f"{vn(r['mean'], 2)} ± {vn(r['std'], 2)}", {"link": data.group_url("E1")}),
                      (sgn(round(r["mean"], 2) - vae[ds], 2), {"bold": True})])
-    cw1 = [sw_ - 3.46, 0.72, 0.88, 1.18, 0.68]
+    cw1 = [sw_ - 3.46, 0.72, 0.88, 1.12, 0.74]
     table(slide, sx[0], ye, cw1, rows, row_h=0.28, size=12, name="Bảng E1", header_rows=2,
           merges=[((0, 1), (0, 2)), ((0, 0), (1, 0))])
     sd_max = max(e1.loc[ds, "std"] for ds in dss)
@@ -799,7 +799,7 @@ def build():
     lv = int(d["level"].max())
     y, h = 12.27, 4.9
     panel(slide, M, y, CW, h,
-          f"Hạn chế 1 · Không biết quên: label đổi dần trong stream, RanDumb tụt từ {vn(first['cumulative/acc_final/mean'])} "
+          f"Hạn chế 1 · Không có cơ chế quên: label đổi dần trong stream, RanDumb tụt từ {vn(first['cumulative/acc_final/mean'])} "
           f"xuống {vn(last['cumulative/acc_final/mean'])}%", accent=RED, fill=PANEL_RED, size=25, title_color=RED)
     lx, lw = M + 0.3, 5.15
     text(slide, lx, y + 0.82, lw, 0.62,
@@ -946,7 +946,7 @@ def build():
          size=11.5, color=MUTED, spacing=1.0, after=0, name="Liên kết")
     rect(slide, 0, H_IN - 0.42, W_IN, 0.42, NAVY, name="Dải chân trang")
     text(slide, M, H_IN - 0.42, CW, 0.42,
-         [[("Nhập môn Học máy  ·  Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM  ·  Nhóm 24TNT  ·  12/2026", {"bold": True})]],
+         [[("Nhập môn Học máy (CSC14005)  ·  Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM  ·  Nhóm 24TNT  ·  12/2026", {"bold": True})]],
          size=15, color=WHITE, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0, after=0, name="Chân trang")
 
     prs.save(OUT)
